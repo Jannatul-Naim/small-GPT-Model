@@ -1,7 +1,8 @@
 """Turn a Claude Doc's markdown export into a LaTeX file in Documentation/.
 
-Usage: python reports/doc_to_latex.py learning|project <export.md> <tool-results dir> <out dir>
+Usage: python reports/doc_to_latex.py learning|project|v1|v2|v3 <export.md> <tool-results dir> <out dir>
 Figures are widget screenshots saved in the tool-results folder, matched by their stem.
+The v1, v2 and v3 research papers take their title from the doc's heading and get an abstract, not a contents page.
 """
 import html
 import re
@@ -33,12 +34,37 @@ DOCS = {
         "newpage_before": None,
         "figures": [("1793938486890", "v3-loss-curve")],
     },
+    "v1": {
+        "tex": "Small-GPT-v1-Paper.tex",
+        "figdir": "small-gpt-v1-paper-figures",
+        "paper": True,
+        "date": "27 November 2026",
+        "newpage_before": None,
+        "figures": [("1796035918813", "v1-loss-curve")],
+    },
+    "v2": {
+        "tex": "Small-GPT-v2-Paper.tex",
+        "figdir": "small-gpt-v2-paper-figures",
+        "paper": True,
+        "date": "27 November 2026",
+        "newpage_before": None,
+        "figures": [("1796035918905", "v1-v2-loss-curves")],
+    },
+    "v3": {
+        "tex": "Small-GPT-v3-Paper.tex",
+        "figdir": "small-gpt-v3-paper-figures",
+        "paper": True,
+        "date": "30 November 2026",
+        "newpage_before": None,
+        "figures": [("1796035918853", "v3-loss-curve")],
+    },
 }
 
 DOC = DOCS[sys.argv[1]]
 SOURCE, RESULTS, OUT = Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4])
 FIGDIR = DOC["figdir"]
 FIGURES = DOC["figures"]
+PAPER = DOC.get("paper", False)
 
 PREAMBLE = r"""% Compile with XeLaTeX or Tectonic: tectonic @TEX@
 \documentclass[11pt,a4paper]{article}
@@ -91,6 +117,7 @@ PREAMBLE = r"""% Compile with XeLaTeX or Tectonic: tectonic @TEX@
 \newcommand{\vs}{\textvisiblespace}
 \newcommand{\code}[1]{\texttt{#1}}
 \raggedbottom
+\setlength{\emergencystretch}{3em}
 
 \title{@TITLE@}
 \author{}
@@ -99,8 +126,6 @@ PREAMBLE = r"""% Compile with XeLaTeX or Tectonic: tectonic @TEX@
 \begin{document}
 \maketitle
 """
-PREAMBLE = PREAMBLE.replace("@TEX@", DOC["tex"]).replace("@TITLE@", DOC["title"]).replace("@DATE@", DOC["date"])
-TOC = "\\tableofcontents\n\\newpage"
 
 SYMBOLS = {
     "\u2423": r"\vs{}",
@@ -255,12 +280,26 @@ def section(level, text):
     return f"\\{command}*{{{tex}}}\n\\phantomsection\n\\addcontentsline{{toc}}{{{command}}}{{{tex}}}"
 
 
+def title_of(md):
+    if not PAPER:
+        return DOC["title"]
+    heading = next(line[2:] for line in md.split("\n") if line.startswith("# "))
+    # "... (Small-GPT v3)" becomes a smaller second line.
+    match = re.fullmatch(r"(.*) \((Small-GPT v\d)\)", heading)
+    if match:
+        return inline(match[1]) + r"\\[0.6em]\large " + inline(match[2])
+    return inline(heading)
+
+
+TOC = "\\tableofcontents\n\\newpage"
+
+
 def convert(md):
     lines = md.split("\n")
-    out = [PREAMBLE]
+    out = [PREAMBLE.replace("@TEX@", DOC["tex"]).replace("@TITLE@", title_of(md)).replace("@DATE@", DOC["date"])]
     i = 0
     figure = 0
-    toc_done = False
+    toc_done = PAPER  # papers have an abstract instead of a contents page
 
     while i < len(lines):
         line = lines[i]
@@ -301,12 +340,25 @@ def convert(md):
                 i += 1
             if out[-1].startswith(("\\section*", "\\subsection*")):
                 out[-1] = "\\Needspace{10\\baselineskip}\n" + out[-1]
-            out.append(table(rows))
+                out.append(table(rows))
+            elif len(rows) <= 14:  # a short table moves to the next page whole rather than split
+                out.append(f"\\Needspace{{{len(rows) + 2}\\baselineskip}}\n" + table(rows))
+            else:
+                out.append(table(rows))
             continue
 
         match = re.match(r"(#{1,3}) (.*)", line)
         if match:
             level = len(match[1])
+            if PAPER and level == 2 and match[2] == "Abstract":
+                i += 1
+                text = []
+                while i < len(lines) and not lines[i].startswith("#"):
+                    if lines[i].strip():
+                        text.append(inline(lines[i]))
+                    i += 1
+                out.append("\\begin{abstract}\n" + "\n\n".join(text) + "\n\\end{abstract}")
+                continue
             if level > 1:
                 if not toc_done:  # no lead paragraph, so the contents go before the first section
                     toc_done = True
