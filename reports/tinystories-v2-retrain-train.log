@@ -1,0 +1,189 @@
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Parameters: 24,121,856
+Context: 768 | effective tokens/step: 24576
+step    499 | train 3.6615 | val 2.3191 | lr 3.00e-04
+best checkpoint saved
+step    999 | train 2.1140 | val 1.8776 | lr 3.00e-04
+best checkpoint saved
+step   1499 | train 1.8364 | val 1.7089 | lr 2.99e-04
+best checkpoint saved
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 1500
+Parameters: 24,121,856
+Context: 768 | effective tokens/step: 24576
+step   1999 | train 1.7118 | val 1.6185 | lr 2.99e-04
+best checkpoint saved
+step   2499 | train 1.6364 | val 1.5648 | lr 2.98e-04
+best checkpoint saved
+step   2999 | train 1.5854 | val 1.5138 | lr 2.97e-04
+best checkpoint saved
+step   3499 | train 1.5452 | val 1.4812 | lr 2.96e-04
+best checkpoint saved
+step   3999 | train 1.5147 | val 1.4535 | lr 2.95e-04
+best checkpoint saved
+step   4499 | train 1.4890 | val 1.4307 | lr 2.94e-04
+best checkpoint saved
+step   4999 | train 1.4669 | val 1.4117 | lr 2.92e-04
+best checkpoint saved
+step   5499 | train 1.4498 | val 1.3954 | lr 2.91e-04
+best checkpoint saved
+step   5999 | train 1.4336 | val 1.3830 | lr 2.89e-04
+best checkpoint saved
+step   6499 | train 1.4157 | val 1.3703 | lr 2.87e-04
+best checkpoint saved
+step   6999 | train 1.4043 | val 1.3562 | lr 2.85e-04
+best checkpoint saved
+step   7499 | train 1.3933 | val 1.3428 | lr 2.83e-04
+best checkpoint saved
+step   7999 | train 1.3793 | val 1.3352 | lr 2.80e-04
+best checkpoint saved
+step   8499 | train 1.3706 | val 1.3259 | lr 2.78e-04
+best checkpoint saved
+step   8999 | train 1.3640 | val 1.3206 | lr 2.75e-04
+best checkpoint saved
+step   9499 | train 1.3545 | val 1.3080 | lr 2.72e-04
+best checkpoint saved
+step   9999 | train 1.3461 | val 1.3059 | lr 2.69e-04
+best checkpoint saved
+step  10499 | train 1.3389 | val 1.2977 | lr 2.66e-04
+best checkpoint saved
+step  10999 | train 1.3310 | val 1.2899 | lr 2.63e-04
+best checkpoint saved
+step  11499 | train 1.3261 | val 1.2851 | lr 2.60e-04
+best checkpoint saved
+step  11999 | train 1.3178 | val 1.2773 | lr 2.56e-04
+best checkpoint saved
+step  12499 | train 1.3132 | val 1.2734 | lr 2.53e-04
+best checkpoint saved
+step  12999 | train 1.3056 | val 1.2686 | lr 2.49e-04
+best checkpoint saved
+step  13499 | train 1.2995 | val 1.2619 | lr 2.45e-04
+best checkpoint saved
+step  13999 | train 1.2952 | val 1.2590 | lr 2.41e-04
+best checkpoint saved
+step  14499 | train 1.2884 | val 1.2544 | lr 2.37e-04
+best checkpoint saved
+step  14999 | train 1.2848 | val 1.2503 | lr 2.33e-04
+best checkpoint saved
+step  15499 | train 1.2834 | val 1.2441 | lr 2.29e-04
+best checkpoint saved
+step  15999 | train 1.2797 | val 1.2405 | lr 2.25e-04
+best checkpoint saved
+step  16499 | train 1.2728 | val 1.2363 | lr 2.21e-04
+best checkpoint saved
+step  16999 | train 1.2694 | val 1.2331 | lr 2.16e-04
+best checkpoint saved
+step  17499 | train 1.2654 | val 1.2289 | lr 2.12e-04
+best checkpoint saved
+step  17999 | train 1.2619 | val 1.2219 | lr 2.08e-04
+best checkpoint saved
+step  18499 | train 1.2556 | val 1.2184 | lr 2.03e-04
+best checkpoint saved
+step  18999 | train 1.2533 | val 1.2157 | lr 1.98e-04
+best checkpoint saved
+step  19499 | train 1.2515 | val 1.2131 | lr 1.94e-04
+best checkpoint saved
+step  19999 | train 1.2469 | val 1.2105 | lr 1.89e-04
+best checkpoint saved
+step  20499 | train 1.2430 | val 1.2067 | lr 1.85e-04
+best checkpoint saved
+step  20999 | train 1.2387 | val 1.2036 | lr 1.80e-04
+best checkpoint saved
+step  21499 | train 1.2351 | val 1.2005 | lr 1.75e-04
+best checkpoint saved
+step  21999 | train 1.2341 | val 1.1996 | lr 1.70e-04
+best checkpoint saved
+step  22499 | train 1.2266 | val 1.1947 | lr 1.66e-04
+best checkpoint saved
+step  22999 | train 1.2285 | val 1.1932 | lr 1.61e-04
+best checkpoint saved
+step  23499 | train 1.2234 | val 1.1880 | lr 1.56e-04
+best checkpoint saved
+step  23999 | train 1.2203 | val 1.1843 | lr 1.52e-04
+best checkpoint saved
+step  24499 | train 1.2164 | val 1.1814 | lr 1.47e-04
+best checkpoint saved
+step  24999 | train 1.2129 | val 1.1786 | lr 1.42e-04
+best checkpoint saved
+step  25499 | train 1.2108 | val 1.1761 | lr 1.38e-04
+best checkpoint saved
+step  25999 | train 1.2083 | val 1.1738 | lr 1.33e-04
+best checkpoint saved
+step  26499 | train 1.2065 | val 1.1713 | lr 1.28e-04
+best checkpoint saved
+step  26999 | train 1.2028 | val 1.1683 | lr 1.24e-04
+best checkpoint saved
+step  27499 | train 1.1999 | val 1.1653 | lr 1.19e-04
+best checkpoint saved
+step  27999 | train 1.1989 | val 1.1644 | lr 1.15e-04
+best checkpoint saved
+step  28499 | train 1.1937 | val 1.1614 | lr 1.11e-04
+best checkpoint saved
+step  28999 | train 1.1918 | val 1.1585 | lr 1.06e-04
+best checkpoint saved
+step  29499 | train 1.1891 | val 1.1568 | lr 1.02e-04
+best checkpoint saved
+step  29999 | train 1.1897 | val 1.1540 | lr 9.79e-05
+best checkpoint saved
+step  30499 | train 1.1884 | val 1.1524 | lr 9.39e-05
+best checkpoint saved
+step  30999 | train 1.1829 | val 1.1500 | lr 8.99e-05
+best checkpoint saved
+step  31499 | train 1.1805 | val 1.1473 | lr 8.60e-05
+best checkpoint saved
+step  31999 | train 1.1806 | val 1.1442 | lr 8.22e-05
+best checkpoint saved
+step  32499 | train 1.1782 | val 1.1445 | lr 7.85e-05
+step  32999 | train 1.1751 | val 1.1407 | lr 7.50e-05
+best checkpoint saved
+step  33499 | train 1.1725 | val 1.1386 | lr 7.15e-05
+best checkpoint saved
+step  33999 | train 1.1698 | val 1.1393 | lr 6.81e-05
+step  34499 | train 1.1686 | val 1.1356 | lr 6.49e-05
+best checkpoint saved
+step  34999 | train 1.1682 | val 1.1342 | lr 6.18e-05
+best checkpoint saved
+step  35499 | train 1.1663 | val 1.1311 | lr 5.88e-05
+best checkpoint saved
+step  35999 | train 1.1652 | val 1.1309 | lr 5.60e-05
+best checkpoint saved
+step  36499 | train 1.1606 | val 1.1284 | lr 5.32e-05
+best checkpoint saved
+step  36999 | train 1.1627 | val 1.1273 | lr 5.07e-05
+best checkpoint saved
+step  37499 | train 1.1581 | val 1.1268 | lr 4.82e-05
+best checkpoint saved
+step  37999 | train 1.1585 | val 1.1247 | lr 4.59e-05
+best checkpoint saved
+step  38499 | train 1.1561 | val 1.1240 | lr 4.38e-05
+best checkpoint saved
+step  38999 | train 1.1561 | val 1.1226 | lr 4.18e-05
+best checkpoint saved
+step  39499 | train 1.1537 | val 1.1220 | lr 3.99e-05
+best checkpoint saved
+step  39999 | train 1.1525 | val 1.1211 | lr 3.82e-05
+best checkpoint saved
+step  40499 | train 1.1531 | val 1.1194 | lr 3.67e-05
+best checkpoint saved
+step  40999 | train 1.1504 | val 1.1175 | lr 3.53e-05
+best checkpoint saved
+step  41499 | train 1.1493 | val 1.1166 | lr 3.40e-05
+best checkpoint saved
+step  41999 | train 1.1498 | val 1.1167 | lr 3.30e-05
+step  42499 | train 1.1479 | val 1.1158 | lr 3.21e-05
+best checkpoint saved
+step  42999 | train 1.1457 | val 1.1149 | lr 3.13e-05
+best checkpoint saved
+step  43499 | train 1.1489 | val 1.1147 | lr 3.07e-05
+best checkpoint saved
+step  43999 | train 1.1473 | val 1.1144 | lr 3.03e-05
+best checkpoint saved
+step  44499 | train 1.1463 | val 1.1132 | lr 3.01e-05
+best checkpoint saved
+step  44999 | train 1.1450 | val 1.1123 | lr 3.00e-05
+best checkpoint saved
+Training complete: checkpoints/tinystories-v2/gpt.pt

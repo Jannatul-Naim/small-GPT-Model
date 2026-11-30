@@ -1,0 +1,89 @@
+train tokens 556,390,617 | val tokens 5,617,373 | vocab 4096 | val chars/token 3.93
+EOS in train 2,717,495 | EOS in val 27,630
+vocab never in train 85 | median token frequency 18,605
+tokens spanning 2+ words: 0
+bigram baseline val loss: 3.9821 | perplexity 53.6
+
+=== best: step 44999, 24,121,856 params, 23.1 train tokens per param ===
+train 1.0954 | val (2000 windows) 1.1118 | val (full pass) 1.1101 | perplexity 3.0 | gap 0.0164 | bits/char 0.408
+
+[best] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and make things with her hands. One day, she saw an unusual thing in the kitchen. It was a big, round onion.
+Lily wanted to make something with the onion. She thought it would be fun to make a toy for her doll. So, she asked her mom for help. They made a fun, colorful toy for her doll to play with.
+When the toy was ready, Lily and her mom played with it all day. They had so much fun together. The unusual onion made their playtime even better, and they lived happily ever after.
+-- generated 120 tokens | stopped at EOS: True
+
+[best] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. Tom was curious and wanted to see what was inside the hole. He put his head in the hole and felt something soft. He pulled it out and saw a small, shiny ball.
+"Look, Spot, I found a ball!" Tom said. He showed the ball to Spot and said, "Let's play with it!" He threw the ball into the hole and caught it. Spot ran after the ball and brought it back to Tom.
+They played with the ball for a long time. They had fun until they heard a voice behind them. It was the owner of the ball. He was angry.
+"Hey, that's my ball! Give it back!" he shouted.
+Tom and Spot looked at each other and then at the owner. They did not know what to say. They felt guilty. They knew they should have left the ball in the hole.
+They dropped the ball and ran away. They did not want to play with the ball anymore. They learned their lesson. They decided to play with their own toys
+-- generated 220 tokens | stopped at EOS: False
+
+[best] PROMPT: The little bird was sad because
+The little bird was sad because he did not know how to get back home. The big cat was happy to help the little bird. They went on a long walk together, and soon they found the bird's home. The little bird was so happy to be home again. He said, "Thank you, big cat!" And from that day on, the little bird and the big cat were best friends.
+-- generated 78 tokens | stopped at EOS: True
+
+[best] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He was very happy and wanted to play with it. He picked up the ball and threw it high in the air. The ball went so high that it went over the fence.
+The boy ran after the ball. He did not see the big tree in front of him. The ball hit the tree and went flying back to the boy. The boy was sad because he lost his ball. The boy learned to be careful when playing near trees.
+-- generated 91 tokens | stopped at EOS: True
+
+[best] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how. She asked her dad for help. Her dad said, "You need to be careful when you make the cake." Mia was happy to learn something new.
+Mia and her dad baked a big cake together. They put the cake in the oven. But they forgot to turn off the oven. The oven got very hot and started to burn. When the cake was done, it was ruined. Mia was sad because she could not give the cake to her mom.
+-- generated 101 tokens | stopped at EOS: True
+
+[best] PROMPT: What is the capital of France?
+What is the capital of France? What is it?"
+The little girl answered, "It's a special capner. It helps people feel better when they are sick."
+Daisy was so excited. She wanted to meet the capowner so badly, so she ran outside to join him. The capowner smiled and said, "Welcome to our new friend!"
+Daisy was so happy to meet the capowner. She ran up to him and asked if he could have a taste of his special capment. The captain was so surprised! He gave Daisy a sweet treat, and she thanked him. 
+From then on, Daisy and the captain became great friends. They would go on adventures together, and Daisy always had a delicious taste of her special capination.
+-- generated 163 tokens | stopped at EOS: True
+
+[best] share of generated 16-token runs found in the training text: 4.2%
+
+=== last: step 44999, 24,121,856 params, 23.1 train tokens per param ===
+train 1.0954 | val (2000 windows) 1.1118 | val (full pass) 1.1101 | perplexity 3.0 | gap 0.0164 | bits/char 0.408
+
+[last] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and make things with her hands. One day, she saw an unusual thing in the kitchen. It was a big, round onion.
+Lily wanted to make something with the onion. She thought it would be fun to make a toy for her doll. So, she asked her mom for help. They made a fun, colorful toy for her doll to play with.
+When the toy was ready, Lily and her mom played with it all day. They had so much fun together. The unusual onion made their playtime even better, and they lived happily ever after.
+-- generated 120 tokens | stopped at EOS: True
+
+[last] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. Tom was curious and wanted to see what was inside the hole. He put his head in the hole and felt something soft. He pulled it out and saw a small, shiny ball.
+"Look, Spot, I found a ball!" Tom said. He showed the ball to Spot and said, "Let's play with it!" He threw the ball into the hole and caught it. Spot ran after the ball and brought it back to Tom.
+They played with the ball for a long time. They had fun until they heard a voice behind them. It was the owner of the ball. He was angry.
+"Hey, that's my ball! Give it back!" he shouted.
+Tom and Spot looked at each other and then at the owner. They did not know what to say. They felt guilty. They knew they should have left the ball in the hole.
+They dropped the ball and ran away. They did not want to play with the ball anymore. They learned their lesson. They decided to play with their own toys
+-- generated 220 tokens | stopped at EOS: False
+
+[last] PROMPT: The little bird was sad because
+The little bird was sad because he did not know how to get back home. The big cat was happy to help the little bird. They went on a long walk together, and soon they found the bird's home. The little bird was so happy to be home again. He said, "Thank you, big cat!" And from that day on, the little bird and the big cat were best friends.
+-- generated 78 tokens | stopped at EOS: True
+
+[last] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He was very happy and wanted to play with it. He picked up the ball and threw it high in the air. The ball went so high that it went over the fence.
+The boy ran after the ball. He did not see the big tree in front of him. The ball hit the tree and went flying back to the boy. The boy was sad because he lost his ball. The boy learned to be careful when playing near trees.
+-- generated 91 tokens | stopped at EOS: True
+
+[last] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how. She asked her dad for help. Her dad said, "You need to be careful when you make the cake." Mia was happy to learn something new.
+Mia and her dad baked a big cake together. They put the cake in the oven. But they forgot to turn off the oven. The oven got very hot and started to burn. When the cake was done, it was ruined. Mia was sad because she could not give the cake to her mom.
+-- generated 101 tokens | stopped at EOS: True
+
+[last] PROMPT: What is the capital of France?
+What is the capital of France? What is it?"
+The little girl answered, "It's a special capner. It helps people feel better when they are sick."
+Daisy was so excited. She wanted to meet the capowner so badly, so she ran outside to join him. The capowner smiled and said, "Welcome to our new friend!"
+Daisy was so happy to meet the capowner. She ran up to him and asked if he could have a taste of his special capment. The captain was so surprised! He gave Daisy a sweet treat, and she thanked him. 
+From then on, Daisy and the captain became great friends. They would go on adventures together, and Daisy always had a delicious taste of her special capination.
+-- generated 163 tokens | stopped at EOS: True
+
+[last] share of generated 16-token runs found in the training text: 4.2%
