@@ -1,0 +1,245 @@
+% Compile with XeLaTeX or Tectonic: tectonic Small-GPT-v2-Paper.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+
+\definecolor{codebg}{gray}{0.965}
+\definecolor{coderule}{gray}{0.82}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{coderule},
+  framesep=5pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  breaklines=true,
+  breakindent=18pt,
+  showstringspaces=false,
+  keywordstyle=\color{blue!60!black},
+  commentstyle=\color{black!55},
+  stringstyle=\color{green!35!black},
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\setcounter{tocdepth}{1}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\newcommand{\vs}{\textvisiblespace}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+
+\title{Scaling a TinyStories Model from 11M to 24M Parameters\\[0.6em]\large Small-GPT v2}
+\author{}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We scale the Small-GPT v1 story model from 11.0M to 24.1M parameters and from 0.88 to 1.99 epochs, keeping its data, tokenizer, optimizer and seed fixed. Trained for 5.9 hours on one RTX 3060, v2 reaches 1.110 nats per token on held-out TinyStories (perplexity 3.0, 0.408 bits per character), down from v1's 1.282. All 40 of its sampled stories end on their own, and 5.0\% of their 16-token runs appear in the training text. Validation loss rose at only 2 of 90 checks despite the second epoch, so the larger model does not overfit. On SimpleStories, a corpus it never saw, it scores 1.041 bits per character, 2.6 times worse than in domain. A retrain from the same seed reproduces the result.
+\end{abstract}
+
+\section*{1 Introduction}
+\phantomsection
+\addcontentsline{toc}{section}{1 Introduction}
+
+Small-GPT v1 [1] showed that an 11M-parameter Transformer trained for under one epoch of TinyStories [2] writes coherent stories. Its validation loss was still falling when training stopped, which points to a model limited by size and training time rather than by data.
+
+v2 tests that reading. We change only two things, the model size and the number of steps, so any difference in loss or story quality is theirs. We ask:
+
+\begin{enumerate}
+\item How much does doubling the parameters and training for two epochs lower validation loss on the same data?
+\item Does a second pass over the data cause overfitting at this scale?
+\item Do the gains show up in generated stories, and does the model carry over to a different story corpus?
+\end{enumerate}
+
+v2 is the model the Small-GPT web app serves by default.
+
+\section*{2 Method}
+\phantomsection
+\addcontentsline{toc}{section}{2 Method}
+
+Data, tokenizer, architecture and optimizer are those of v1 [1]: TinyStories V2 [2] with 556.4M training and 5.6M validation tokens, a 4,096-token word-level BPE tokenizer, and a pre-norm decoder-only Transformer with RMSNorm, rotary embeddings, grouped-query attention, SwiGLU and tied embeddings. The two changes are below.
+
+\Needspace{12\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.389\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.305\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.305\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Setting} & \textbf{v1} & \textbf{v2} \\
+\midrule
+\endhead
+Parameters & 11.0M & 24.1M \\
+Layers $\times$ hidden size & 6 $\times$ 384 & 8 $\times$ 512 \\
+Query / key-value heads & 6 / 2 & 8 / 2 \\
+SwiGLU hidden size & 1,024 & 1,365 \\
+Steps & 20,000 & 45,000 \\
+Tokens seen & 491.5M (0.88 epochs) & 1.106B (1.99 epochs) \\
+Tokens seen per parameter & 45 & 46 \\
+Wall-clock time, RTX 3060 & 1.4 hours & 5.9 hours \\
+\bottomrule
+\end{longtable}
+}
+
+Shared settings: context 768 tokens, dropout 0.1, 24,576 tokens per step, AdamW with betas (0.9, 0.95) and weight decay 0.1, 150 warmup steps to a 3e-4 peak and cosine decay to 3e-5, float16 autocast, seed 1337. As a result, both models see about 45 training tokens per parameter.
+
+\section*{3 Evaluation}
+\phantomsection
+\addcontentsline{toc}{section}{3 Evaluation}
+
+We use v1's protocol [1] so the two models compare directly: validation loss on a full pass with dropout off, perplexity, bits per character, and an interpolated bigram baseline (3.982 nats per token). Generation is scored on 40 stories from 8 unseen prompts $\times$ 5 seeds at temperature 0.75, top-k 40, top-p 0.92 [3] and repetition penalty 1.08, counting stories that end on their own, repeated 4-word runs, words not in the training text, and 16-token runs copied from training.
+
+To test transfer, we also score bits per character on the SimpleStories [4] test split (21,371 stories). SimpleStories is a separate synthetic story corpus written in a different style, and v2 never sees it.
+
+\section*{4 Results}
+\phantomsection
+\addcontentsline{toc}{section}{4 Results}
+
+\subsection*{4.1 Learning curve}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.1 Learning curve}
+
+v2's validation loss fell below v1's final value by step 12,000, a quarter of the way through its run, and kept falling for both epochs. It rose at only 2 of 90 checks, by 0.0001 and 0.0002, and the best checkpoint is the last, step 45,000.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{small-gpt-v2-paper-figures/v1-v2-loss-curves.png}
+\caption{reports/tinystories-v1-train.log and tinystories-v2-train.log $\cdot$ trainer's 20 fixed validation batches}
+\end{figure}
+
+The curves are not step-for-step comparable after the first few thousand steps: each run's learning rate decays over its own length, so v1 had reached its minimum rate at step 20,000 while v2's was still high.
+
+\Needspace{10\baselineskip}
+\subsection*{4.2 Final scores and reproducibility}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.2 Final scores and reproducibility}
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.446\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.190\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.170\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.193\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Measure} & \textbf{v1} & \textbf{v2 original (3 Nov 2026)} & \textbf{v2 retrain (11 Nov 2026)} \\
+\midrule
+\endhead
+Validation loss, full pass (nats/token) & 1.2821 & 1.1098 & 1.1101 \\
+Training loss (nats/token) & 1.280 & 1.096 & 1.095 \\
+Train–validation gap & 0.008 & 0.016 & 0.016 \\
+Perplexity & 3.60 & 3.03 & 3.03 \\
+Bits per character, TinyStories & 0.471 & 0.408 & 0.408 \\
+Bits per character, SimpleStories test & not measured & 1.041 & not measured \\
+\bottomrule
+\end{longtable}
+}
+
+Scaling lowered validation loss by 0.172 nats per token, a 16\% drop in perplexity. The train–validation gap doubled but stayed under 0.02 through the second epoch, so the larger model is not memorising. The retrain matched the original within 0.0018 at every check.
+
+\subsection*{4.3 Generated stories}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.3 Generated stories}
+
+v2's stories end more reliably than v1's and contain fewer nonsensical turns, but logic slips remain.
+
+\Needspace{9\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.719\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.140\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.140\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Measure (40 stories, original runs)} & \textbf{v1} & \textbf{v2} \\
+\midrule
+\endhead
+Ended with end-of-text & 39 & 40 \\
+Mean length (tokens) & 138 & 145 \\
+Repeated 4-word runs & 0.9\% & 0.7\% \\
+Words not in the training text & 0 & 0 \\
+16-token runs copied from training & 3.4\% & 5.0\% \\
+\bottomrule
+\end{longtable}
+}
+
+The retrained models give the same picture: v2 ended 40 of 40 stories and copied 4.3\% of 16-token runs, against v1's 38 and 3.7\%. The rise in copying is small; v2 still writes new text, though as a larger model trained for two epochs it reproduces common phrasings a little more often.
+
+Reading v2's 40 stories alongside v3's, about 19 contain a clear slip in logic or names, such as “The water turned into water!”. Outside its domain v2 falls back on story patterns: asked “What is the capital of France?”, it writes about Lily trying on a “capination”, a word it made up from the question.
+
+The same prompt and seed for both retrained models, prompt in bold:
+
+\textbf{v1:} \textbf{The sun was hot, and the frog could not find any water.} The frog was sad, but he did not give up. He found a big pond with lots of water. The frog drank the water all day long.
+
+\textbf{v2:} \textbf{The sun was hot, and the frog could not find any water.} The frog was sad. Then, a kind bird saw the frog and wanted to help. The bird had a big leaf. The frog used the leaf to cover itself from the water. The frog was happy and said thank you to the bird. They both smiled and played together.
+
+v2 introduces a second character and a turn in the plot, though the leaf “covering” the frog from water it lacked shows the kind of slip that remains.
+
+\section*{5 Discussion}
+\phantomsection
+\addcontentsline{toc}{section}{5 Discussion}
+
+Scaling helped on every in-domain measure. Doubling the parameters and the epochs lowered validation loss by 0.172 nats per token and made story endings fully reliable, answering the first question. The second epoch did not cause overfitting at this size: the train–validation gap stayed at 0.016, and validation loss rose at only 2 of 90 checks, each time by under 0.001.
+
+The gains did not carry over to a new story style. v2 scores 1.041 bits per character on SimpleStories, 2.6 times its in-domain 0.408. TinyStories teaches a narrow register, and more training on it makes the model better at that register, not at stories in general. This motivates v3, which adds SimpleStories to the training data.
+
+v2 runs in the Small-GPT web app at about 223 tokens per second on the RTX 3060. Of 30 replies through the app, none were blank and one reached the 400-token limit (the France prompt).
+
+\section*{6 Limitations}
+\phantomsection
+\addcontentsline{toc}{section}{6 Limitations}
+
+\begin{itemize}
+\item \textbf{Two changes at once.} Size and training length changed together, so their separate effects are not measured.
+\item \textbf{Single seed.} Both runs use seed 1337; the retrain shows reproducibility, not the spread across seeds.
+\item \textbf{Qualitative judgement.} The slip count comes from one reader of 40 stories, without a written rubric or a second rater.
+\item \textbf{Narrow domain.} v2 cannot answer questions, follow instructions or state facts.
+\end{itemize}
+
+\section*{7 Conclusion}
+\phantomsection
+\addcontentsline{toc}{section}{7 Conclusion}
+
+Scaling the v1 recipe to 24.1M parameters and two epochs lowered validation loss from 1.282 to 1.110 nats per token, with no sign of overfitting, and every sampled story ended on its own. The model stays narrow: it scores 2.6 times worse on an unseen story corpus. Broader training data, tested in v3, is the next lever.
+
+\section*{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\item Small-GPT v1. \href{https://claude.ai/artifact/RHoiyKBtjDQ52Ze9sqUkTb}{Coherent Stories from an 11M-Parameter Transformer Trained on One Consumer GPU}. 2026.
+\item R. Eldan and Y. Li. \href{https://arxiv.org/abs/2305.07759}{TinyStories: How Small Can Language Models Be and Still Speak Coherent English?} arXiv:2305.07759, 2023.
+\item A. Holtzman et al. \href{https://arxiv.org/abs/1904.09751}{The Curious Case of Neural Text Degeneration}. ICLR, 2020.
+\item L. Finke et al. \href{https://arxiv.org/abs/2504.09184}{Parameterized Synthetic Text Generation with SimpleStories}. arXiv:2504.09184, 2025.
+\end{enumerate}
+
+\section*{Appendix A: Reproduction}
+\phantomsection
+\addcontentsline{toc}{section}{Appendix A: Reproduction}
+
+With the TinyStories data built as in v1, these commands train and score v2 from the project folder:
+
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+python -m training.train --mode new --model-size medium --steps 45000 --eval-interval 500 --data-dir data/tinystories --checkpoint-dir checkpoints/tinystories-v2
+python evaluation.py --checkpoint checkpoints/tinystories-v2/gpt-best.pt --data-dir data/tinystories --output reports/tinystories-v2.json
+python reports/eval_stories.py checkpoints/tinystories-v2 data/tinystories
+\end{lstlisting}
+
+\code{bash reports/\allowbreak{}retrain\_\allowbreak{}all.\allowbreak{}sh} runs v2, v1 and v3 in order and resumes after a power cut. Logs and scores are in \code{reports/\allowbreak{}tinystories-\allowbreak{}v2-\allowbreak{}*}; the 290 MB checkpoint is kept only in \code{checkpoints/\allowbreak{}tinystories-\allowbreak{}v2/\allowbreak{}}, outside git. \code{python -\allowbreak{}m web.\allowbreak{}server} serves it.
+
+\end{document}

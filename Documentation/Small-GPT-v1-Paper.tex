@@ -1,0 +1,283 @@
+% Compile with XeLaTeX or Tectonic: tectonic Small-GPT-v1-Paper.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{parskip}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{array,booktabs,longtable}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{needspace}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!55!black]{hyperref}
+
+\definecolor{codebg}{gray}{0.965}
+\definecolor{coderule}{gray}{0.82}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{coderule},
+  framesep=5pt,
+  xleftmargin=6pt,
+  xrightmargin=6pt,
+  columns=fullflexible,
+  keepspaces=true,
+  upquote=true,
+  breaklines=true,
+  breakindent=18pt,
+  showstringspaces=false,
+  keywordstyle=\color{blue!60!black},
+  commentstyle=\color{black!55},
+  stringstyle=\color{green!35!black},
+  aboveskip=8pt,
+  belowskip=8pt,
+}
+\setcounter{tocdepth}{1}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{8pt}
+\newcommand{\vs}{\textvisiblespace}
+\newcommand{\code}[1]{\texttt{#1}}
+\raggedbottom
+\setlength{\emergencystretch}{3em}
+
+\title{Coherent Stories from an 11M-Parameter Transformer Trained on One Consumer GPU\\[0.6em]\large Small-GPT v1}
+\author{}
+\date{27 November 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We train an 11.0M-parameter decoder-only Transformer from random initialisation on TinyStories V2 (556M tokens) using one RTX 3060 GPU for 1.4 hours. With a 4,096-token word-level BPE tokenizer and 20,000 optimizer steps (0.88 epochs), the model reaches 1.282 nats per token on held-out stories: perplexity 3.6, or 0.471 bits per character. This is 15 times lower perplexity than a bigram baseline (53.6). Of 40 generated stories, 39 end on their own and 3.4\% of their 16-token runs appear in the training text. A retrain from the same seed, after the original checkpoint was lost, reproduces the validation loss to four decimal places.
+\end{abstract}
+
+\section*{1 Introduction}
+\phantomsection
+\addcontentsline{toc}{section}{1 Introduction}
+
+Eldan and Li [1] showed that language models far smaller than GPT-2 can write fluent, consistent English when trained on a narrow corpus of simple stories. We test whether Small-GPT, a compact training pipeline written for study, reaches the same level on hobbyist hardware.
+
+An earlier Small-GPT model trained on 1.4M tokens of synthetic essays did not: validation loss stopped at 5.43 nats per token and its text was incoherent. The essay corpus was 400 times smaller than TinyStories and far broader in topic.
+
+We ask two questions:
+
+\begin{enumerate}
+\item Can an 11M-parameter model, trained from scratch in under two hours on a 12 GB GPU, write coherent stories?
+\item Is training deterministic enough that a lost model can be rebuilt from its seed and settings?
+\end{enumerate}
+
+The model, v1, is the first of three. v2 scales it to 24M parameters on the same data; v3 scales to 185M parameters and adds SimpleStories.
+
+\section*{2 Method}
+\phantomsection
+\addcontentsline{toc}{section}{2 Method}
+
+\subsection*{2.1 Data}
+\phantomsection
+\addcontentsline{toc}{subsection}{2.1 Data}
+
+We use TinyStories V2 [1], the GPT-4-generated subset of short stories written with a young child's vocabulary. The dataset's own validation file is held out; no story appears in both splits.
+
+\Needspace{6\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.333\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.303\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.364\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Split} & \textbf{Stories} & \textbf{Tokens} \\
+\midrule
+\endhead
+Train & 2,717,495 & 556,390,617 \\
+Validation & 27,630 & 5,617,373 \\
+\bottomrule
+\end{longtable}
+}
+
+An end-of-text token follows every story, so the model learns where a story stops. The build streams from disk and took 197 seconds and 136 MB of memory.
+
+\subsection*{2.2 Tokenizer}
+\phantomsection
+\addcontentsline{toc}{subsection}{2.2 Tokenizer}
+
+We train a byte-level BPE tokenizer [2] with 4,096 tokens. Merges are learned within word pieces only, so no token spans two words; this lets training count distinct pieces instead of scanning the whole corpus. The result averages 3.93 characters per token, and 85 tokens never occur in the training split.
+
+\subsection*{2.3 Model}
+\phantomsection
+\addcontentsline{toc}{subsection}{2.3 Model}
+
+The model is a pre-norm decoder-only Transformer [3] with RMSNorm [4], rotary position embeddings [5], grouped-query attention [6], SwiGLU feed-forward layers [7] and input and output embeddings tied [8].
+
+\Needspace{10\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.664\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.336\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Hyperparameter} & \textbf{Value} \\
+\midrule
+\endhead
+Parameters & 11,015,040 \\
+Layers $\times$ hidden size & 6 $\times$ 384 \\
+Query / key-value heads & 6 / 2 \\
+SwiGLU hidden size & 1,024 \\
+Context length & 768 tokens \\
+Dropout & 0.1 \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection*{2.4 Training}
+\phantomsection
+\addcontentsline{toc}{subsection}{2.4 Training}
+
+We train for 20,000 steps of 24,576 tokens (8 sequences $\times$ 4 accumulation steps $\times$ 768 tokens): 491.5M tokens, or 0.88 epochs. AdamW [9] uses betas (0.9, 0.95), weight decay 0.1 on weight matrices only, and gradient clipping at 1.0. The learning rate warms up over 150 steps to 3e-4, then follows a cosine decay to 3e-5. Training runs in float16 autocast with loss scaling, with seed 1337, on one RTX 3060 12 GB in 1.4 hours.
+
+\section*{3 Evaluation}
+\phantomsection
+\addcontentsline{toc}{section}{3 Evaluation}
+
+We report validation loss in nats per token on a full pass over the 5.6M validation tokens, with dropout off. Perplexity is its exponential. Bits per character divide the loss by ln 2 and by characters per token, so they can be compared across tokenizers. As a floor, an interpolated bigram model fitted on the training split scores 3.982 nats per token on the same validation data.
+
+For generation we sample 40 stories (8 unseen prompts $\times$ 5 seeds) with temperature 0.75, top-k 40, nucleus top-p 0.92 [10] and repetition penalty 1.08, the web app's settings. We count stories that end with the end-of-text token, repeated 4-word runs, words not in the training text, and the share of 16-token runs found verbatim in the training split, a measure of memorisation.
+
+\section*{4 Results}
+\phantomsection
+\addcontentsline{toc}{section}{4 Results}
+
+\subsection*{4.1 Learning curve}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.1 Learning curve}
+
+Validation loss improved at all 40 checks, from 2.489 at step 500 to 1.286 at step 20,000, so the best and final checkpoints coincide. It was still falling by about 0.002 per 500 steps at the end, which suggests the model is undertrained rather than at capacity.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{small-gpt-v1-paper-figures/v1-loss-curve.png}
+\caption{reports/tinystories-v1-train.log $\cdot$ 40 checks, steps 500 to 20,000}
+\end{figure}
+
+The curves use the trainer's 20 fixed validation batches. Training loss sits above validation loss because it is averaged over each 500-step window and measured with dropout on.
+
+\subsection*{4.2 Final scores and reproducibility}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.2 Final scores and reproducibility}
+
+The original checkpoints were lost on 10 November 2026, and we retrained v1 on 11 November with the same seed, data and settings. Validation loss matched the original within 0.0007 at all 40 checks.
+
+\Needspace{9\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.620\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.197\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.183\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Measure} & \textbf{Original (2 Nov 2026)} & \textbf{Retrain (11 Nov 2026)} \\
+\midrule
+\endhead
+Validation loss, full pass (nats/token) & 1.2821 & 1.2821 \\
+Training loss (nats/token) & 1.280 & 1.278 \\
+Train–validation gap & 0.008 & 0.007 \\
+Perplexity & 3.6 & 3.6 \\
+Bits per character & 0.471 & 0.471 \\
+\bottomrule
+\end{longtable}
+}
+
+The small gap between training and validation loss is expected: with less than one epoch, most stories are seen at most once, so there is little to overfit.
+
+\subsection*{4.3 Generated stories}
+\phantomsection
+\addcontentsline{toc}{subsection}{4.3 Generated stories}
+
+v1's stories hold together for a paragraph or two and almost always end on their own, but they slip on logic and names.
+
+\Needspace{9\baselineskip}
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.630\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.192\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash\hspace{0pt}}p{\dimexpr 0.178\linewidth-2\tabcolsep\relax}@{}}
+\toprule
+\textbf{Measure (40 stories)} & \textbf{Original} & \textbf{Retrain} \\
+\midrule
+\endhead
+Ended with end-of-text & 39 & 38 \\
+Mean length (tokens) & 138 & 160 \\
+Repeated 4-word runs & 0.9\% & 1.1\% \\
+Words not in the training text & 0 & 0 \\
+16-token runs copied from training & 3.4\% & 3.7\% \\
+\bottomrule
+\end{longtable}
+}
+
+The low copy rate shows the stories are new combinations rather than recalled text. Typical errors are physical and referential: a ball pops and later comes back, and one story says “The sailor thanked the sailor”. The model does not answer questions; the prompt “What is the capital of France?” becomes the opening of a story.
+
+A sample from the retrained model, prompt in bold:
+
+\textbf{Once upon a time, there was a little girl named Lily. She loved to} play with her toys and eat yummy food. One day, Lily found an unusual toy in her room. It was a small, round ball. Lily played with the ball all day. She threw it, kicked it, and even jumped on it. The ball made her very happy. But then, something unexpected happened. The ball began to grow bigger and bigger!
+
+The big ball became so big that it filled the whole room. Lily was surprised and didn't know what to do. She tried to get the ball back, but it was too heavy. Then, the ball rolled into a big hole. Lily looked inside and saw a tiny fairy. The fairy said, “Thank you for finding my magic ball. I was stuck as a ball, but your kindness set me free!” From that day on, Lily and the fairy became best friends and had many fun adventures together.
+
+\section*{5 Discussion}
+\phantomsection
+\addcontentsline{toc}{section}{5 Discussion}
+
+Both questions are answered yes. An 11M-parameter model trained for 1.4 hours on one consumer GPU writes coherent stories, in line with the small-model results of Eldan and Li [1], and a retrain from the same seed rebuilds it almost exactly.
+
+The contrast with the earlier essay model points to data, not model size, as what was missing. That model had 16M parameters but only 1.4M training tokens, about 0.1 tokens per parameter, and overfit within 2,000 steps. v1 sees 45 tokens per parameter, above the roughly 20 that compute-optimal scaling suggests [11], from a corpus narrow enough to learn.
+
+The still-falling learning curve says v1 is limited by training time and size, not data. v2 tests this by doubling the model and training for two epochs.
+
+\section*{6 Limitations}
+\phantomsection
+\addcontentsline{toc}{section}{6 Limitations}
+
+\begin{itemize}
+\item \textbf{Narrow domain.} v1 knows only TinyStories' vocabulary and plots. It cannot answer questions, follow instructions or state facts.
+\item \textbf{Comparability.} Its loss compares only with models on the same 4,096-token tokenizer and validation file, which means v2. Bits per character compare across tokenizers.
+\item \textbf{Small qualitative sample.} Story quality rests on 40 samples and one reader's judgement, not a rubric scored by several raters.
+\item \textbf{Single seed.} Both runs use seed 1337, so they show reproducibility, not the spread across seeds.
+\end{itemize}
+
+\section*{7 Conclusion}
+\phantomsection
+\addcontentsline{toc}{section}{7 Conclusion}
+
+A from-scratch Transformer of 11M parameters, trained on 556M tokens of simple stories for 1.4 hours on an RTX 3060, reaches 1.282 nats per token and writes stories that end on their own and are rarely copied. The training is deterministic enough to rebuild a lost model. The next step, v2, scales parameters and training time on the same data.
+
+\section*{References}
+\phantomsection
+\addcontentsline{toc}{section}{References}
+
+\begin{enumerate}
+\item R. Eldan and Y. Li. \href{https://arxiv.org/abs/2305.07759}{TinyStories: How Small Can Language Models Be and Still Speak Coherent English?} arXiv:2305.07759, 2023.
+\item R. Sennrich, B. Haddow and A. Birch. \href{https://arxiv.org/abs/1508.07909}{Neural Machine Translation of Rare Words with Subword Units}. ACL, 2016.
+\item A. Vaswani et al. \href{https://arxiv.org/abs/1706.03762}{Attention Is All You Need}. NeurIPS, 2017.
+\item B. Zhang and R. Sennrich. \href{https://arxiv.org/abs/1910.07467}{Root Mean Square Layer Normalization}. NeurIPS, 2019.
+\item J. Su et al. \href{https://arxiv.org/abs/2104.09864}{RoFormer: Enhanced Transformer with Rotary Position Embedding}. arXiv:2104.09864, 2021.
+\item J. Ainslie et al. \href{https://arxiv.org/abs/2305.13245}{GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints}. EMNLP, 2023.
+\item N. Shazeer. \href{https://arxiv.org/abs/2002.05202}{GLU Variants Improve Transformer}. arXiv:2002.05202, 2020.
+\item O. Press and L. Wolf. \href{https://arxiv.org/abs/1608.05859}{Using the Output Embedding to Improve Language Models}. EACL, 2017.
+\item I. Loshchilov and F. Hutter. \href{https://arxiv.org/abs/1711.05101}{Decoupled Weight Decay Regularization}. ICLR, 2019.
+\item A. Holtzman et al. \href{https://arxiv.org/abs/1904.09751}{The Curious Case of Neural Text Degeneration}. ICLR, 2020.
+\item J. Hoffmann et al. \href{https://arxiv.org/abs/2203.15556}{Training Compute-Optimal Large Language Models}. NeurIPS, 2022.
+\end{enumerate}
+
+\section*{Appendix A: Reproduction}
+\phantomsection
+\addcontentsline{toc}{section}{Appendix A: Reproduction}
+
+From the project folder, these commands rebuild the data, train v1 and score it:
+
+\Needspace{5\baselineskip}
+\begin{lstlisting}
+python -m dataset.large_text --train data/tinystories/raw/TinyStoriesV2-GPT4-train.txt --val data/tinystories/raw/TinyStoriesV2-GPT4-valid.txt --out data/tinystories
+python -m training.train --mode new --model-size small --steps 20000 --eval-interval 500 --data-dir data/tinystories --checkpoint-dir checkpoints/tinystories-v1
+python evaluation.py --checkpoint checkpoints/tinystories-v1/gpt-best.pt --data-dir data/tinystories --output reports/tinystories-v1.json
+\end{lstlisting}
+
+\code{bash reports/\allowbreak{}retrain\_\allowbreak{}all.\allowbreak{}sh} runs the same steps for v2, v1 and v3 and resumes after a power cut. Logs and scores are in \code{reports/\allowbreak{}tinystories-\allowbreak{}v1-\allowbreak{}*}; the 132 MB checkpoint is kept only in \code{checkpoints/\allowbreak{}tinystories-\allowbreak{}v1/\allowbreak{}}, outside git.
+
+\end{document}
