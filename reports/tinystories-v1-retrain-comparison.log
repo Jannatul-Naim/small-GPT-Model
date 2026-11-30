@@ -1,0 +1,107 @@
+train tokens 556,390,617 | val tokens 5,617,373 | vocab 4096 | val chars/token 3.93
+EOS in train 2,717,495 | EOS in val 27,630
+vocab never in train 85 | median token frequency 18,605
+tokens spanning 2+ words: 0
+bigram baseline val loss: 3.9821 | perplexity 53.6
+
+=== best: step 19999, 11,015,040 params, 50.5 train tokens per param ===
+train 1.2777 | val (2000 windows) 1.2847 | val (full pass) 1.2821 | perplexity 3.6 | gap 0.0070 | bits/char 0.471
+
+[best] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and eat yummy food. One day, Lily found an unusual toy in her room. It was a small, round ball.
+Lily played with the ball all day. She threw it, kicked it, and even jumped on it. The ball made her very happy. But then, something unexpected happened. The ball began to grow bigger and bigger!
+The big ball became so big that it filled the whole room. Lily was surprised and didn't know what to do. She tried to get the ball back, but it was too heavy. Then, the ball rolled into a big hole. Lily looked inside and saw a tiny fairy. The fairy said, "Thank you for finding my magic ball. I was stuck as a ball, but your kindness set me free!" From that day on, Lily and the fairy became best friends and had many fun adventures together.
+-- generated 180 tokens | stopped at EOS: True
+
+[best] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. The dog looked inside.
+"Look, Spot, a big hole!" Tom said. "Let's go inside," Spot said.
+They ran to the hole and peeked in. It was dark and cold. They heard a strange noise. They heard a growl. They saw a big dog. The dog had sharp teeth and angry eyes.
+"Run!" Tom shouted. "The dog is dangerous!"
+Tom and Spot were scared. They dropped the dog and ran away. They ran back to their house. They told their mom what happened. She hugged them and kissed them.
+"You are brave," she said. "But you should not play near things that can hurt you. They could get dirty or dangerous. You should always ask for help before you touch anything. Do you understand?"
+Tom and Spot nodded. They understood. They said sorry again. They learned a lesson. They never went near the hole again.
+-- generated 200 tokens | stopped at EOS: True
+
+[best] PROMPT: The little bird was sad because
+The little bird was sad because it could not fly. It wanted to play with the other birds. But the big tree did not want to disturb the little bird. The little bird was very sad.
+One day, a kind bird came to the little bird. The bird asked, "Why are you sad?" The little bird told the big tree about the bird's hurt wing. The big tree said, "I will help you." The big tree took the little bird to its home.
+The little bird was happy again. It sang a song to the big tree and sang a song to make the little bird feel better. The big tree felt happy too. They all played together in the big forest.
+-- generated 139 tokens | stopped at EOS: True
+
+[best] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He was very happy and wanted to play with it. He picked up the ball and started to throw it high into the sky.
+The boy saw his friend Sue and said, "Look at my ball! Let's play!" Sue thought it was a good idea. They played catch with the ball all day long. They had lots of fun, and when the sun went down, they were both very tired.
+At night, Tim put the red ball next to his bed. He went to sleep, dreaming about the fun day he had with Sue. The next morning, he woke up and saw Sue playing with her ball again. This time, he was happy that Sue found a new toy to play with. They both smiled and knew that the red ball made their days even more fun.
+-- generated 163 tokens | stopped at EOS: True
+
+[best] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how. She looked at the oven and saw a big oven. Mia thought maybe if she put the cake in the oven, it would make the cake taste better.
+Mia put the cake in the oven and waited. The oven started to make a loud noise, but Mia did not know what to do. Suddenly, the oven door opened, and out came a big, friendly dog! The dog said, "Hello, I am Max! I made the cake, and I wanted to eat you!" Mia was so happy that the dog could talk. She asked Max to help her make the cake.
+Max and Mia cooked the cake together, and they were both very proud of their hard work. They knew that helping each other made the best cake ever. And from that day on, Mia and Max became the best of friends.
+-- generated 173 tokens | stopped at EOS: True
+
+[best] PROMPT: What is the capital of France?
+What is the capital of France? What did you do?"
+"I don't know," she said. "It was a very special cap. I'm not afraid of anything else."
+Ben felt bad. He wanted to make a friend with France. He had an idea.
+"Maybe we can use the cap for our game," he said. "Maybe it will be a surprise for someone who will love it."
+Ben agreed. He liked games, but he also loved to play with his own toys. He thought that maybe France was the best and not as expensive as before. He smiled at Sara.
+"Thank you, Sara," he said. "You are a good friend. I'm glad you like it."
+Sara hugged him back. She was happy that he was nice to her. She decided to play with him again.
+They played together for a long time, until their mom came in. She saw them playing with their own toys and smiled.
+"That was a wonderful thing to do," she said. "But you also have to be careful with your
+-- generated 220 tokens | stopped at EOS: False
+
+[best] share of generated 16-token runs found in the training text: 3.5%
+
+=== last: step 19999, 11,015,040 params, 50.5 train tokens per param ===
+train 1.2777 | val (2000 windows) 1.2847 | val (full pass) 1.2821 | perplexity 3.6 | gap 0.0070 | bits/char 0.471
+
+[last] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and eat yummy food. One day, Lily found an unusual toy in her room. It was a small, round ball.
+Lily played with the ball all day. She threw it, kicked it, and even jumped on it. The ball made her very happy. But then, something unexpected happened. The ball began to grow bigger and bigger!
+The big ball became so big that it filled the whole room. Lily was surprised and didn't know what to do. She tried to get the ball back, but it was too heavy. Then, the ball rolled into a big hole. Lily looked inside and saw a tiny fairy. The fairy said, "Thank you for finding my magic ball. I was stuck as a ball, but your kindness set me free!" From that day on, Lily and the fairy became best friends and had many fun adventures together.
+-- generated 180 tokens | stopped at EOS: True
+
+[last] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. The dog looked inside.
+"Look, Spot, a big hole!" Tom said. "Let's go inside," Spot said.
+They ran to the hole and peeked in. It was dark and cold. They heard a strange noise. They heard a growl. They saw a big dog. The dog had sharp teeth and angry eyes.
+"Run!" Tom shouted. "The dog is dangerous!"
+Tom and Spot were scared. They dropped the dog and ran away. They ran back to their house. They told their mom what happened. She hugged them and kissed them.
+"You are brave," she said. "But you should not play near things that can hurt you. They could get dirty or dangerous. You should always ask for help before you touch anything. Do you understand?"
+Tom and Spot nodded. They understood. They said sorry again. They learned a lesson. They never went near the hole again.
+-- generated 200 tokens | stopped at EOS: True
+
+[last] PROMPT: The little bird was sad because
+The little bird was sad because it could not fly. It wanted to play with the other birds. But the big tree did not want to disturb the little bird. The little bird was very sad.
+One day, a kind bird came to the little bird. The bird asked, "Why are you sad?" The little bird told the big tree about the bird's hurt wing. The big tree said, "I will help you." The big tree took the little bird to its home.
+The little bird was happy again. It sang a song to the big tree and sang a song to make the little bird feel better. The big tree felt happy too. They all played together in the big forest.
+-- generated 139 tokens | stopped at EOS: True
+
+[last] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He was very happy and wanted to play with it. He picked up the ball and started to throw it high into the sky.
+The boy saw his friend Sue and said, "Look at my ball! Let's play!" Sue thought it was a good idea. They played catch with the ball all day long. They had lots of fun, and when the sun went down, they were both very tired.
+At night, Tim put the red ball next to his bed. He went to sleep, dreaming about the fun day he had with Sue. The next morning, he woke up and saw Sue playing with her ball again. This time, he was happy that Sue found a new toy to play with. They both smiled and knew that the red ball made their days even more fun.
+-- generated 163 tokens | stopped at EOS: True
+
+[last] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how. She looked at the oven and saw a big oven. Mia thought maybe if she put the cake in the oven, it would make the cake taste better.
+Mia put the cake in the oven and waited. The oven started to make a loud noise, but Mia did not know what to do. Suddenly, the oven door opened, and out came a big, friendly dog! The dog said, "Hello, I am Max! I made the cake, and I wanted to eat you!" Mia was so happy that the dog could talk. She asked Max to help her make the cake.
+Max and Mia cooked the cake together, and they were both very proud of their hard work. They knew that helping each other made the best cake ever. And from that day on, Mia and Max became the best of friends.
+-- generated 173 tokens | stopped at EOS: True
+
+[last] PROMPT: What is the capital of France?
+What is the capital of France? What did you do?"
+"I don't know," she said. "It was a very special cap. I'm not afraid of anything else."
+Ben felt bad. He wanted to make a friend with France. He had an idea.
+"Maybe we can use the cap for our game," he said. "Maybe it will be a surprise for someone who will love it."
+Ben agreed. He liked games, but he also loved to play with his own toys. He thought that maybe France was the best and not as expensive as before. He smiled at Sara.
+"Thank you, Sara," he said. "You are a good friend. I'm glad you like it."
+Sara hugged him back. She was happy that he was nice to her. She decided to play with him again.
+They played together for a long time, until their mom came in. She saw them playing with their own toys and smiled.
+"That was a wonderful thing to do," she said. "But you also have to be careful with your
+-- generated 220 tokens | stopped at EOS: False
+
+[last] share of generated 16-token runs found in the training text: 3.5%

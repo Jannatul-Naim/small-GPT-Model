@@ -1,0 +1,98 @@
+train tokens 1,147,643,766 | val tokens 11,590,840 | vocab 8192 | val chars/token 4.18
+EOS in train 4,833,164 | EOS in val 49,001
+vocab never in train 115 | median token frequency 12,273
+tokens spanning 2+ words: 0
+bigram baseline val loss: 4.3002 | perplexity 73.7
+
+=== best: step 92499, 184,550,400 params, 6.2 train tokens per param ===
+train 1.1290 | val (2000 windows) 1.1625 | val (full pass) 1.1703 | perplexity 3.2 | gap 0.0335 | bits/char 0.404
+
+[best] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and eat yummy snacks. One day, Lily saw a big jar of cookies on the table. Her mommy said, "Lily, if you finish your lunch, you can have one cookie."
+Lily ate all her lunch very fast. She wanted the cookie so much. But when she went back to the table, the cookie was gone! Lily felt sad and asked her mommy, "Where did the cookie go?"
+Her mommy smiled and said, "I put it in the cupboard for you, Lily. I knew you would like it." Lily looked around and saw her dog, Max, with crumbs on his face. Max had eaten the cookie! Lily laughed and said, "Silly Max, that's not real cookie!"
+Lily's mommy gave her another cookie from the cupboard. This time, Lily ate it slowly and shared it with Max. They both enjoyed the tasty treat together. From that day on, Lily and Max always shared their treats and played happily ever after.
+-- generated 204 tokens | stopped at EOS: True
+
+[best] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. Tom said, "Let's look inside!" He put his hand in the hole and felt something soft. It was a big, blue blanket! The blanket was very useful because it kept Tom warm on cold days.
+Just then, a little bird flew out of the hole. "Thank you for finding my blanket!" said the bird. Tom and his dog were very surprised. They didn't know that birds could talk! The bird put the blanket on the ground and flew away. Tom and his dog smiled, happy they could help their new friend.
+-- generated 121 tokens | stopped at EOS: True
+
+[best] PROMPT: The little bird was sad because
+The little bird was sad because he lost his way home. He wanted to find a warm and safe place to live. So, he decided to pray. He closed his eyes and said, "Please help me find my way home."
+After the bird prayed, a kind squirrel heard him. The squirrel came to help the little bird. They looked for the bird's home together. Soon, they found it! The little bird was so happy. He thanked the squirrel for helping him. Now, the little bird had a warm home and a new friend.
+-- generated 108 tokens | stopped at EOS: True
+
+[best] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He liked the ball very much. He played with it all day. He threw it, kicked it, and rolled it. The ball made him very happy.
+But one day, the ball got a hole in it. The boy was sad. He wanted to play with his ball again. So, he asked his mom for help. She got a patch and put it on the hole. The ball was fixed!
+Now, the boy could play with his ball again. He was very careful not to break it. He threw the ball high into the sky and caught it. He did this many times. The boy and his red ball were happy together again.
+-- generated 135 tokens | stopped at EOS: True
+
+[best] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how to make it. She felt frustrated. She asked her dad, "Dad, can you help me make a cake?" Her dad said, "Of course, Mia! Let's go to the kitchen and I will show you."
+They went to the kitchen and started to bake the cake. Mia was so happy. She mixed all the things in a big bowl. Then, they put the mix in the oven to bake. While they waited, Mia's dad read her a poem. Mia liked the poem very much.
+When the cake was done, Mia and her dad took it out of the oven. It smelled so good. They put icing on top and put candles on top. Mia's mom came home and saw the cake. She was so surprised and happy. Mia, her mom, and her dad all ate the cake together. It was the best day ever.
+-- generated 187 tokens | stopped at EOS: True
+
+[best] PROMPT: What is the capital of France?
+What is the capital of France? Fresh?" she asked, feeling proud of her find. 
+
+Suddenly, a small dog ran by, chasing its tail. "Oh! The dog thinks it's the capital of French!" she chuckled. The dog seemed to enjoy every moment, jumping and playing. "Maybe I should take that dog home!" she thought, thinking of her friends. 
+
+The girl took the dog with her, but soon they were lost in the woods. "Wait, where are we?" she wondered. Just then, she heard a rustling sound. Out popped her friend, holding a basket. "I was looking for you!" he said, grinning. "We need to find our way back!" 
+
+"Let's use the capital cap!" she suggested, pulling out the cap. They both laughed at their adventure. Together, they walked around, enjoying the beauty of nature. They realized that even when things go wrong, friendship can turn any adventure into a fun story.
+-- generated 203 tokens | stopped at EOS: True
+
+[best] share of generated 16-token runs found in the training text: 5.3%
+
+=== last: step 93399, 184,550,400 params, 6.2 train tokens per param ===
+train 1.1279 | val (2000 windows) 1.1619 | val (full pass) 1.1698 | perplexity 3.2 | gap 0.0340 | bits/char 0.403
+
+[last] PROMPT: Once upon a time, there was a little girl named Lily. She loved to
+Once upon a time, there was a little girl named Lily. She loved to play with her toys and eat yummy food. One day, Lily saw a big jar of cookies on the table. Her mommy said, "Lily, if you finish your lunch, you can have one cookie."
+Lily ate all her lunch as fast as she could. She wanted to get a cookie so bad. After lunch, her mommy gave her a cookie from the jar. Lily was very happy.
+But then, her little brother Tom came into the room. He saw the cookie too and wanted it. Lily did not want to share. They both started to cry. Their mommy heard them and said, "You both need to learn to share. If you don't, I will punish you."
+Lily and Tom stopped crying. They knew they had to share the cookie. They broke the cookie in half and each had a piece. They were happy and learned that sharing is better than fighting.
+-- generated 184 tokens | stopped at EOS: True
+
+[last] PROMPT: Tom and his dog went to the park. They saw a big
+Tom and his dog went to the park. They saw a big tree with a hole in it. Tom said, "Let's put our toys in the hole!" They put their toys in the hole and played together all day. They were very happy.
+The next day, Tom and his dog went back to the park. They saw a little girl crying. She had lost her toy. Tom felt sad for the girl. He said, "Don't cry. We will help you find your toy." They looked and looked, and finally found the toy under a bush. The little girl was so happy, and they all became friends.
+-- generated 119 tokens | stopped at EOS: True
+
+[last] PROMPT: The little bird was sad because
+The little bird was sad because he lost his way home. He wanted to find a warm and safe place to live. So, he decided to pray. He closed his eyes and said, "Please help me find my way home."
+After the little bird prayed, a kind squirrel heard him. The squirrel knew where the warm and safe place was. He took the little bird to the big tree with many branches. There, they found a cozy nest for the little bird to live in.
+The little bird was very happy and thanked the kind squirrel. They became good friends and played together every day. And the little bird always remembered to pray when he needed help.
+-- generated 130 tokens | stopped at EOS: True
+
+[last] PROMPT: One day, a boy found a red ball in the garden.
+One day, a boy found a red ball in the garden. He liked the ball very much. He played with it all day. He threw it high up in the air and caught it. The boy was very happy with his new toy.
+But then, something unexpected happened. The red ball started to grow bigger and bigger! It got so big that it filled the whole garden. The boy was surprised and didn't know what to do.
+The big red ball stopped growing. Instead, it turned into a big red balloon. The boy was not scared anymore. He played with the big red balloon all day long. And that is how the boy found a new friend in the big red balloon.
+-- generated 131 tokens | stopped at EOS: True
+
+[last] PROMPT: Mia wanted to bake a cake for her mom, but
+Mia wanted to bake a cake for her mom, but she did not know how to make it. She felt frustrated. She asked her dad, "Dad, how do I make a cake?" Her dad said, "You need flour, sugar, eggs, butter, and milk." Mia was happy. She went to the kitchen and started to mix everything.
+As she was mixing, she saw a little mouse running away from the cupboard. Mia was surprised and said, "Oh no! The mouse must be scared!" She thought of a way to help the mouse. Mia took some cheese and put it near the cupboard. The mouse smelled the cheese and came back. It ate the cheese and left the cupboard alone.
+Mia finished baking her cake and gave it to her mom. Her mom was very proud of Mia. They both learned that helping others can make you feel good. And the little mouse found a new home in its cupboard, where it could be safe and warm.
+-- generated 188 tokens | stopped at EOS: True
+
+[last] PROMPT: What is the capital of France?
+What is the capital of France? Fresh?" she asked, feeling a bit lost. The lady smiled and replied, "French! It's the one that makes food delicious." 
+
+As the girl ate, she noticed a small boy looking at her with wide eyes. He seemed sad. She thought, "I should help him." So, she asked, "Do you want some of my sandwich?" The boy nodded slowly. 
+
+The girl broke off a piece and gave it to him. He took a bite and his face lit up. "This is amazing!" he exclaimed. Soon, other kids joined in. They all shared the food and laughed together. 
+
+Suddenly, the boy said, "You made this all by yourself?" The girl felt proud. "I did it with the capital of French!" she replied. The other kids cheered for her. 
+
+In that moment, she realized that sharing made her feel good. The boy smiled and thanked her again. They all enjoyed the picnic together, enjoying the food and friendship. 
+
+When it was time to leave
+-- generated 220 tokens | stopped at EOS: False
+
+[last] share of generated 16-token runs found in the training text: 5.4%

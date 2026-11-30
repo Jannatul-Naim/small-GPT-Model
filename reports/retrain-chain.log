@@ -1,0 +1,904 @@
+Hint: A new version of huggingface_hub (2.4.0) is available! You are using version 1.32.0.
+To update, run: hf update
+Hint: The `hf-cli` skill is not installed. Run `hf skills add -g --claude` to teach your AI agents how to use the `hf` CLI.
+path=/media/naim/Projects/LLM/small-GPT-Model/data/tinystories/raw
+path=/media/naim/Projects/LLM/small-GPT-Model/data/simplestories/dl
+Training tokenizer...
+  merge 1000/3836
+  merge 2000/3836
+  merge 3000/3836
+Tokenizer: 4,096 tokens
+train.bin: 100,000 documents
+train.bin: 200,000 documents
+train.bin: 300,000 documents
+train.bin: 400,000 documents
+train.bin: 500,000 documents
+train.bin: 600,000 documents
+train.bin: 700,000 documents
+train.bin: 800,000 documents
+train.bin: 900,000 documents
+train.bin: 1,000,000 documents
+train.bin: 1,100,000 documents
+train.bin: 1,200,000 documents
+train.bin: 1,300,000 documents
+train.bin: 1,400,000 documents
+train.bin: 1,500,000 documents
+train.bin: 1,600,000 documents
+train.bin: 1,700,000 documents
+train.bin: 1,800,000 documents
+train.bin: 1,900,000 documents
+train.bin: 2,000,000 documents
+train.bin: 2,100,000 documents
+train.bin: 2,200,000 documents
+train.bin: 2,300,000 documents
+train.bin: 2,400,000 documents
+train.bin: 2,500,000 documents
+train.bin: 2,600,000 documents
+train.bin: 2,700,000 documents
+{
+  "vocab_size": 4096,
+  "sources": 2745125,
+  "new_sources": 0,
+  "train_documents": 2717495,
+  "val_documents": 27630,
+  "train_tokens": 556390617,
+  "val_tokens": 5617373,
+  "tokenizer_sha256": "559ba9958ba31e6493e6e9253a0156d0d60cac94f42f5af445d91b7010ccfb8d",
+  "train_sha256": "d3429c7c4900b9c76f14dbff0c473ddb8b0e35138cf3f89e8502c38276ccb08b",
+  "val_sha256": "ba8596e36afa3bf3528136354893d2f5b12f63f086e030c8295dcac58207ca4e",
+  "split_sha256": "3715e6530164349f3225043b96f9e27872d4b130369d6ad87ef44d3169b52784",
+  "split_strategy": "separate files",
+  "source_separator": "EOS",
+  "schema_version": 3
+}
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Parameters: 24,121,856
+Context: 768 | effective tokens/step: 24576
+step    499 | train 3.6615 | val 2.3191 | lr 3.00e-04
+best checkpoint saved
+step    999 | train 2.1140 | val 1.8776 | lr 3.00e-04
+best checkpoint saved
+step   1499 | train 1.8364 | val 1.7089 | lr 2.99e-04
+best checkpoint saved
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 1500
+Parameters: 24,121,856
+Context: 768 | effective tokens/step: 24576
+step   1999 | train 1.7118 | val 1.6185 | lr 2.99e-04
+best checkpoint saved
+step   2499 | train 1.6364 | val 1.5648 | lr 2.98e-04
+best checkpoint saved
+step   2999 | train 1.5854 | val 1.5138 | lr 2.97e-04
+best checkpoint saved
+step   3499 | train 1.5452 | val 1.4812 | lr 2.96e-04
+best checkpoint saved
+step   3999 | train 1.5147 | val 1.4535 | lr 2.95e-04
+best checkpoint saved
+step   4499 | train 1.4890 | val 1.4307 | lr 2.94e-04
+best checkpoint saved
+step   4999 | train 1.4669 | val 1.4117 | lr 2.92e-04
+best checkpoint saved
+step   5499 | train 1.4498 | val 1.3954 | lr 2.91e-04
+best checkpoint saved
+step   5999 | train 1.4336 | val 1.3830 | lr 2.89e-04
+best checkpoint saved
+step   6499 | train 1.4157 | val 1.3703 | lr 2.87e-04
+best checkpoint saved
+step   6999 | train 1.4043 | val 1.3562 | lr 2.85e-04
+best checkpoint saved
+step   7499 | train 1.3933 | val 1.3428 | lr 2.83e-04
+best checkpoint saved
+step   7999 | train 1.3793 | val 1.3352 | lr 2.80e-04
+best checkpoint saved
+step   8499 | train 1.3706 | val 1.3259 | lr 2.78e-04
+best checkpoint saved
+step   8999 | train 1.3640 | val 1.3206 | lr 2.75e-04
+best checkpoint saved
+step   9499 | train 1.3545 | val 1.3080 | lr 2.72e-04
+best checkpoint saved
+step   9999 | train 1.3461 | val 1.3059 | lr 2.69e-04
+best checkpoint saved
+step  10499 | train 1.3389 | val 1.2977 | lr 2.66e-04
+best checkpoint saved
+step  10999 | train 1.3310 | val 1.2899 | lr 2.63e-04
+best checkpoint saved
+step  11499 | train 1.3261 | val 1.2851 | lr 2.60e-04
+best checkpoint saved
+step  11999 | train 1.3178 | val 1.2773 | lr 2.56e-04
+best checkpoint saved
+step  12499 | train 1.3132 | val 1.2734 | lr 2.53e-04
+best checkpoint saved
+step  12999 | train 1.3056 | val 1.2686 | lr 2.49e-04
+best checkpoint saved
+step  13499 | train 1.2995 | val 1.2619 | lr 2.45e-04
+best checkpoint saved
+step  13999 | train 1.2952 | val 1.2590 | lr 2.41e-04
+best checkpoint saved
+step  14499 | train 1.2884 | val 1.2544 | lr 2.37e-04
+best checkpoint saved
+step  14999 | train 1.2848 | val 1.2503 | lr 2.33e-04
+best checkpoint saved
+step  15499 | train 1.2834 | val 1.2441 | lr 2.29e-04
+best checkpoint saved
+step  15999 | train 1.2797 | val 1.2405 | lr 2.25e-04
+best checkpoint saved
+step  16499 | train 1.2728 | val 1.2363 | lr 2.21e-04
+best checkpoint saved
+step  16999 | train 1.2694 | val 1.2331 | lr 2.16e-04
+best checkpoint saved
+step  17499 | train 1.2654 | val 1.2289 | lr 2.12e-04
+best checkpoint saved
+step  17999 | train 1.2619 | val 1.2219 | lr 2.08e-04
+best checkpoint saved
+step  18499 | train 1.2556 | val 1.2184 | lr 2.03e-04
+best checkpoint saved
+step  18999 | train 1.2533 | val 1.2157 | lr 1.98e-04
+best checkpoint saved
+step  19499 | train 1.2515 | val 1.2131 | lr 1.94e-04
+best checkpoint saved
+step  19999 | train 1.2469 | val 1.2105 | lr 1.89e-04
+best checkpoint saved
+step  20499 | train 1.2430 | val 1.2067 | lr 1.85e-04
+best checkpoint saved
+step  20999 | train 1.2387 | val 1.2036 | lr 1.80e-04
+best checkpoint saved
+step  21499 | train 1.2351 | val 1.2005 | lr 1.75e-04
+best checkpoint saved
+step  21999 | train 1.2341 | val 1.1996 | lr 1.70e-04
+best checkpoint saved
+step  22499 | train 1.2266 | val 1.1947 | lr 1.66e-04
+best checkpoint saved
+step  22999 | train 1.2285 | val 1.1932 | lr 1.61e-04
+best checkpoint saved
+step  23499 | train 1.2234 | val 1.1880 | lr 1.56e-04
+best checkpoint saved
+step  23999 | train 1.2203 | val 1.1843 | lr 1.52e-04
+best checkpoint saved
+step  24499 | train 1.2164 | val 1.1814 | lr 1.47e-04
+best checkpoint saved
+step  24999 | train 1.2129 | val 1.1786 | lr 1.42e-04
+best checkpoint saved
+step  25499 | train 1.2108 | val 1.1761 | lr 1.38e-04
+best checkpoint saved
+step  25999 | train 1.2083 | val 1.1738 | lr 1.33e-04
+best checkpoint saved
+step  26499 | train 1.2065 | val 1.1713 | lr 1.28e-04
+best checkpoint saved
+step  26999 | train 1.2028 | val 1.1683 | lr 1.24e-04
+best checkpoint saved
+step  27499 | train 1.1999 | val 1.1653 | lr 1.19e-04
+best checkpoint saved
+step  27999 | train 1.1989 | val 1.1644 | lr 1.15e-04
+best checkpoint saved
+step  28499 | train 1.1937 | val 1.1614 | lr 1.11e-04
+best checkpoint saved
+step  28999 | train 1.1918 | val 1.1585 | lr 1.06e-04
+best checkpoint saved
+step  29499 | train 1.1891 | val 1.1568 | lr 1.02e-04
+best checkpoint saved
+step  29999 | train 1.1897 | val 1.1540 | lr 9.79e-05
+best checkpoint saved
+step  30499 | train 1.1884 | val 1.1524 | lr 9.39e-05
+best checkpoint saved
+step  30999 | train 1.1829 | val 1.1500 | lr 8.99e-05
+best checkpoint saved
+step  31499 | train 1.1805 | val 1.1473 | lr 8.60e-05
+best checkpoint saved
+step  31999 | train 1.1806 | val 1.1442 | lr 8.22e-05
+best checkpoint saved
+step  32499 | train 1.1782 | val 1.1445 | lr 7.85e-05
+step  32999 | train 1.1751 | val 1.1407 | lr 7.50e-05
+best checkpoint saved
+step  33499 | train 1.1725 | val 1.1386 | lr 7.15e-05
+best checkpoint saved
+step  33999 | train 1.1698 | val 1.1393 | lr 6.81e-05
+step  34499 | train 1.1686 | val 1.1356 | lr 6.49e-05
+best checkpoint saved
+step  34999 | train 1.1682 | val 1.1342 | lr 6.18e-05
+best checkpoint saved
+step  35499 | train 1.1663 | val 1.1311 | lr 5.88e-05
+best checkpoint saved
+step  35999 | train 1.1652 | val 1.1309 | lr 5.60e-05
+best checkpoint saved
+step  36499 | train 1.1606 | val 1.1284 | lr 5.32e-05
+best checkpoint saved
+step  36999 | train 1.1627 | val 1.1273 | lr 5.07e-05
+best checkpoint saved
+step  37499 | train 1.1581 | val 1.1268 | lr 4.82e-05
+best checkpoint saved
+step  37999 | train 1.1585 | val 1.1247 | lr 4.59e-05
+best checkpoint saved
+step  38499 | train 1.1561 | val 1.1240 | lr 4.38e-05
+best checkpoint saved
+step  38999 | train 1.1561 | val 1.1226 | lr 4.18e-05
+best checkpoint saved
+step  39499 | train 1.1537 | val 1.1220 | lr 3.99e-05
+best checkpoint saved
+step  39999 | train 1.1525 | val 1.1211 | lr 3.82e-05
+best checkpoint saved
+step  40499 | train 1.1531 | val 1.1194 | lr 3.67e-05
+best checkpoint saved
+step  40999 | train 1.1504 | val 1.1175 | lr 3.53e-05
+best checkpoint saved
+step  41499 | train 1.1493 | val 1.1166 | lr 3.40e-05
+best checkpoint saved
+step  41999 | train 1.1498 | val 1.1167 | lr 3.30e-05
+step  42499 | train 1.1479 | val 1.1158 | lr 3.21e-05
+best checkpoint saved
+step  42999 | train 1.1457 | val 1.1149 | lr 3.13e-05
+best checkpoint saved
+step  43499 | train 1.1489 | val 1.1147 | lr 3.07e-05
+best checkpoint saved
+step  43999 | train 1.1473 | val 1.1144 | lr 3.03e-05
+best checkpoint saved
+step  44499 | train 1.1463 | val 1.1132 | lr 3.01e-05
+best checkpoint saved
+step  44999 | train 1.1450 | val 1.1123 | lr 3.00e-05
+best checkpoint saved
+Training complete: checkpoints/tinystories-v2/gpt.pt
+{
+  "evaluated_at_utc": "2026-11-11T03:51:50.678015+00:00",
+  "checkpoint": "/media/naim/Projects/LLM/small-GPT-Model/checkpoints/tinystories-v2/gpt-best.pt",
+  "checkpoint_step": 44999,
+  "device": "cuda",
+  "seed": 2026,
+  "batches": 100,
+  "batch_size": 2,
+  "context_length": 768,
+  "validation_loss_nats_per_token": 1.1197450423240662,
+  "validation_perplexity": 3.064072894792787,
+  "validation_binary_sha256": "ba8596e36afa3bf3528136354893d2f5b12f63f086e030c8295dcac58207ca4e",
+  "tokenizer_sha256": "559ba9958ba31e6493e6e9253a0156d0d60cac94f42f5af445d91b7010ccfb8d",
+  "dataset_metadata": {
+    "vocab_size": 4096,
+    "sources": 2745125,
+    "new_sources": 0,
+    "train_documents": 2717495,
+    "val_documents": 27630,
+    "train_tokens": 556390617,
+    "val_tokens": 5617373,
+    "tokenizer_sha256": "559ba9958ba31e6493e6e9253a0156d0d60cac94f42f5af445d91b7010ccfb8d",
+    "train_sha256": "d3429c7c4900b9c76f14dbff0c473ddb8b0e35138cf3f89e8502c38276ccb08b",
+    "val_sha256": "ba8596e36afa3bf3528136354893d2f5b12f63f086e030c8295dcac58207ca4e",
+    "split_sha256": "3715e6530164349f3225043b96f9e27872d4b130369d6ad87ef44d3169b52784",
+    "split_strategy": "separate files",
+    "source_separator": "EOS",
+    "schema_version": 3
+  },
+  "split": {
+    "strategy": "separate files",
+    "train_file": "TinyStoriesV2-GPT4-train.txt",
+    "train_file_sha256": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+    "validation_file": "TinyStoriesV2-GPT4-valid.txt",
+    "validation_file_sha256": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+  }
+}
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Parameters: 11,015,040
+Context: 768 | effective tokens/step: 24576
+step    499 | train 3.8602 | val 2.4897 | lr 3.00e-04
+best checkpoint saved
+step    999 | train 2.2782 | val 2.0112 | lr 2.99e-04
+best checkpoint saved
+step   1499 | train 1.9687 | val 1.8128 | lr 2.97e-04
+best checkpoint saved
+step   1999 | train 1.8258 | val 1.7083 | lr 2.94e-04
+best checkpoint saved
+step   2499 | train 1.7452 | val 1.6467 | lr 2.91e-04
+best checkpoint saved
+step   2999 | train 1.6832 | val 1.5997 | lr 2.87e-04
+best checkpoint saved
+step   3499 | train 1.6430 | val 1.5645 | lr 2.81e-04
+best checkpoint saved
+step   3999 | train 1.6110 | val 1.5315 | lr 2.76e-04
+best checkpoint saved
+step   4499 | train 1.5817 | val 1.5115 | lr 2.69e-04
+best checkpoint saved
+step   4999 | train 1.5623 | val 1.4927 | lr 2.62e-04
+best checkpoint saved
+step   5499 | train 1.5419 | val 1.4722 | lr 2.54e-04
+best checkpoint saved
+step   5999 | train 1.5221 | val 1.4583 | lr 2.46e-04
+best checkpoint saved
+step   6499 | train 1.5103 | val 1.4432 | lr 2.37e-04
+best checkpoint saved
+step   6999 | train 1.4926 | val 1.4322 | lr 2.28e-04
+best checkpoint saved
+step   7499 | train 1.4814 | val 1.4206 | lr 2.19e-04
+best checkpoint saved
+step   7999 | train 1.4691 | val 1.4093 | lr 2.09e-04
+best checkpoint saved
+step   8499 | train 1.4615 | val 1.3986 | lr 1.98e-04
+best checkpoint saved
+step   8999 | train 1.4529 | val 1.3887 | lr 1.88e-04
+best checkpoint saved
+step   9499 | train 1.4410 | val 1.3792 | lr 1.77e-04
+best checkpoint saved
+step   9999 | train 1.4327 | val 1.3716 | lr 1.67e-04
+best checkpoint saved
+step  10499 | train 1.4227 | val 1.3640 | lr 1.56e-04
+best checkpoint saved
+step  10999 | train 1.4184 | val 1.3564 | lr 1.45e-04
+best checkpoint saved
+step  11499 | train 1.4091 | val 1.3512 | lr 1.35e-04
+best checkpoint saved
+step  11999 | train 1.4042 | val 1.3445 | lr 1.25e-04
+best checkpoint saved
+step  12499 | train 1.3962 | val 1.3382 | lr 1.14e-04
+best checkpoint saved
+step  12999 | train 1.3907 | val 1.3310 | lr 1.05e-04
+best checkpoint saved
+step  13499 | train 1.3862 | val 1.3273 | lr 9.54e-05
+best checkpoint saved
+step  13999 | train 1.3804 | val 1.3219 | lr 8.64e-05
+best checkpoint saved
+step  14499 | train 1.3757 | val 1.3190 | lr 7.80e-05
+best checkpoint saved
+step  14999 | train 1.3734 | val 1.3145 | lr 7.01e-05
+best checkpoint saved
+step  15499 | train 1.3659 | val 1.3092 | lr 6.28e-05
+best checkpoint saved
+step  15999 | train 1.3630 | val 1.3031 | lr 5.62e-05
+best checkpoint saved
+step  16499 | train 1.3575 | val 1.3011 | lr 5.02e-05
+best checkpoint saved
+step  16999 | train 1.3553 | val 1.2979 | lr 4.49e-05
+best checkpoint saved
+step  17499 | train 1.3524 | val 1.2953 | lr 4.04e-05
+best checkpoint saved
+step  17999 | train 1.3486 | val 1.2926 | lr 3.67e-05
+best checkpoint saved
+step  18499 | train 1.3478 | val 1.2914 | lr 3.38e-05
+best checkpoint saved
+step  18999 | train 1.3450 | val 1.2903 | lr 3.17e-05
+best checkpoint saved
+step  19499 | train 1.3438 | val 1.2881 | lr 3.04e-05
+best checkpoint saved
+step  19999 | train 1.3449 | val 1.2865 | lr 3.00e-05
+best checkpoint saved
+Training complete: checkpoints/tinystories-v1/gpt.pt
+{
+  "evaluated_at_utc": "2026-11-11T05:28:19.105105+00:00",
+  "checkpoint": "/media/naim/Projects/LLM/small-GPT-Model/checkpoints/tinystories-v1/gpt-best.pt",
+  "checkpoint_step": 19999,
+  "device": "cuda",
+  "seed": 2026,
+  "batches": 100,
+  "batch_size": 2,
+  "context_length": 768,
+  "validation_loss_nats_per_token": 1.2881656664609908,
+  "validation_perplexity": 3.6261289215611634,
+  "validation_binary_sha256": "ba8596e36afa3bf3528136354893d2f5b12f63f086e030c8295dcac58207ca4e",
+  "tokenizer_sha256": "559ba9958ba31e6493e6e9253a0156d0d60cac94f42f5af445d91b7010ccfb8d",
+  "dataset_metadata": {
+    "vocab_size": 4096,
+    "sources": 2745125,
+    "new_sources": 0,
+    "train_documents": 2717495,
+    "val_documents": 27630,
+    "train_tokens": 556390617,
+    "val_tokens": 5617373,
+    "tokenizer_sha256": "559ba9958ba31e6493e6e9253a0156d0d60cac94f42f5af445d91b7010ccfb8d",
+    "train_sha256": "d3429c7c4900b9c76f14dbff0c473ddb8b0e35138cf3f89e8502c38276ccb08b",
+    "val_sha256": "ba8596e36afa3bf3528136354893d2f5b12f63f086e030c8295dcac58207ca4e",
+    "split_sha256": "3715e6530164349f3225043b96f9e27872d4b130369d6ad87ef44d3169b52784",
+    "split_strategy": "separate files",
+    "source_separator": "EOS",
+    "schema_version": 3
+  },
+  "split": {
+    "strategy": "separate files",
+    "train_file": "TinyStoriesV2-GPT4-train.txt",
+    "train_file_sha256": "6418d412de72888f52b5142c761ac21a582f7d1166f0bfbdb5f03ccfdec90443",
+    "validation_file": "TinyStoriesV2-GPT4-valid.txt",
+    "validation_file_sha256": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d"
+  }
+}
+{'test': 21371, 'test_duplicates': 0, 'test_blank': 0, 'test_chars': 26430797, 'separator_inside': 0, 'train': 2115669, 'train_blank': 0, 'train_duplicates': 25, 'train_in_test': 2, 'train_chars': 2616774315}
+train.txt 4.876 GB
+val.txt 0.049 GB
+simple-test.txt 0.027 GB
+Training tokenizer...
+  merge 1000/7932
+  merge 2000/7932
+  merge 3000/7932
+  merge 4000/7932
+  merge 5000/7932
+  merge 6000/7932
+  merge 7000/7932
+Tokenizer: 8,192 tokens
+train.bin: 100,000 documents
+train.bin: 200,000 documents
+train.bin: 300,000 documents
+train.bin: 400,000 documents
+train.bin: 500,000 documents
+train.bin: 600,000 documents
+train.bin: 700,000 documents
+train.bin: 800,000 documents
+train.bin: 900,000 documents
+train.bin: 1,000,000 documents
+train.bin: 1,100,000 documents
+train.bin: 1,200,000 documents
+train.bin: 1,300,000 documents
+train.bin: 1,400,000 documents
+train.bin: 1,500,000 documents
+train.bin: 1,600,000 documents
+train.bin: 1,700,000 documents
+train.bin: 1,800,000 documents
+train.bin: 1,900,000 documents
+train.bin: 2,000,000 documents
+train.bin: 2,100,000 documents
+train.bin: 2,200,000 documents
+train.bin: 2,300,000 documents
+train.bin: 2,400,000 documents
+train.bin: 2,500,000 documents
+train.bin: 2,600,000 documents
+train.bin: 2,700,000 documents
+train.bin: 2,800,000 documents
+train.bin: 2,900,000 documents
+train.bin: 3,000,000 documents
+train.bin: 3,100,000 documents
+train.bin: 3,200,000 documents
+train.bin: 3,300,000 documents
+train.bin: 3,400,000 documents
+train.bin: 3,500,000 documents
+train.bin: 3,600,000 documents
+train.bin: 3,700,000 documents
+train.bin: 3,800,000 documents
+train.bin: 3,900,000 documents
+train.bin: 4,000,000 documents
+train.bin: 4,100,000 documents
+train.bin: 4,200,000 documents
+train.bin: 4,300,000 documents
+train.bin: 4,400,000 documents
+train.bin: 4,500,000 documents
+train.bin: 4,600,000 documents
+train.bin: 4,700,000 documents
+train.bin: 4,800,000 documents
+{
+  "vocab_size": 8192,
+  "sources": 4882165,
+  "new_sources": 0,
+  "train_documents": 4833164,
+  "val_documents": 49001,
+  "train_tokens": 1147643766,
+  "val_tokens": 11590840,
+  "tokenizer_sha256": "31bc36a16db79c7fc67b3bb89509effa80a15e44597a1031e578b09bdbfe3eb7",
+  "train_sha256": "f15dec1d139bc4f15e98e5760cee748ea32eb58c6debe05e839f4867e2242b47",
+  "val_sha256": "ab6797e02ba73e744bf88e9fa63a8b7e4e803b8bd9d36c536c34d62715e2c955",
+  "split_sha256": "51221ef1b3c1e4f5ec89f56ba079136c13f91324d3b03fe29a64ce4e6c3b70ce",
+  "split_strategy": "separate files",
+  "source_separator": "EOS",
+  "schema_version": 3
+}
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Parameters: 184,550,400
+Context: 768 | effective tokens/step: 24576
+step    499 | train 3.7004 | val 2.5364 | lr 3.00e-04
+best checkpoint saved
+step    999 | train 2.3142 | val 2.1358 | lr 3.00e-04
+best checkpoint saved
+step   1499 | train 2.0568 | val 1.9715 | lr 3.00e-04
+best checkpoint saved
+=== resumed 2026-11-27 23:01:11 ===
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 1500
+Parameters: 184,550,400
+Context: 768 | effective tokens/step: 24576
+step   1999 | train 1.9325 | val 1.8688 | lr 3.00e-04
+best checkpoint saved
+step   2499 | train 1.8558 | val 1.8047 | lr 3.00e-04
+best checkpoint saved
+step   2999 | train 1.7921 | val 1.7545 | lr 2.99e-04
+best checkpoint saved
+step   3499 | train 1.7509 | val 1.7159 | lr 2.99e-04
+best checkpoint saved
+step   3999 | train 1.7186 | val 1.6843 | lr 2.99e-04
+best checkpoint saved
+step   4499 | train 1.6870 | val 1.6543 | lr 2.99e-04
+best checkpoint saved
+step   4999 | train 1.6618 | val 1.6319 | lr 2.98e-04
+best checkpoint saved
+step   5499 | train 1.6362 | val 1.6161 | lr 2.98e-04
+best checkpoint saved
+step   5999 | train 1.6155 | val 1.5973 | lr 2.97e-04
+best checkpoint saved
+step   6499 | train 1.6031 | val 1.5789 | lr 2.97e-04
+best checkpoint saved
+step   6999 | train 1.5901 | val 1.5693 | lr 2.96e-04
+best checkpoint saved
+step   7499 | train 1.5756 | val 1.5540 | lr 2.96e-04
+best checkpoint saved
+step   7999 | train 1.5624 | val 1.5401 | lr 2.95e-04
+best checkpoint saved
+step   8499 | train 1.5572 | val 1.5296 | lr 2.95e-04
+best checkpoint saved
+step   8999 | train 1.5351 | val 1.5203 | lr 2.94e-04
+best checkpoint saved
+step   9499 | train 1.5314 | val 1.5108 | lr 2.93e-04
+best checkpoint saved
+step   9999 | train 1.5185 | val 1.5014 | lr 2.93e-04
+best checkpoint saved
+step  10499 | train 1.5092 | val 1.4941 | lr 2.92e-04
+best checkpoint saved
+step  10999 | train 1.5086 | val 1.4890 | lr 2.91e-04
+best checkpoint saved
+step  11499 | train 1.4948 | val 1.4815 | lr 2.90e-04
+best checkpoint saved
+step  11999 | train 1.4855 | val 1.4718 | lr 2.89e-04
+best checkpoint saved
+step  12499 | train 1.4832 | val 1.4670 | lr 2.88e-04
+best checkpoint saved
+step  12999 | train 1.4767 | val 1.4596 | lr 2.88e-04
+best checkpoint saved
+step  13499 | train 1.4677 | val 1.4531 | lr 2.87e-04
+best checkpoint saved
+step  13999 | train 1.4635 | val 1.4484 | lr 2.86e-04
+best checkpoint saved
+step  14499 | train 1.4570 | val 1.4428 | lr 2.85e-04
+best checkpoint saved
+step  14999 | train 1.4539 | val 1.4407 | lr 2.83e-04
+best checkpoint saved
+step  15499 | train 1.4450 | val 1.4341 | lr 2.82e-04
+best checkpoint saved
+step  15999 | train 1.4396 | val 1.4307 | lr 2.81e-04
+best checkpoint saved
+step  16499 | train 1.4356 | val 1.4237 | lr 2.80e-04
+best checkpoint saved
+step  16999 | train 1.4335 | val 1.4202 | lr 2.79e-04
+best checkpoint saved
+step  17499 | train 1.4304 | val 1.4180 | lr 2.78e-04
+best checkpoint saved
+step  17999 | train 1.4274 | val 1.4139 | lr 2.76e-04
+best checkpoint saved
+step  18499 | train 1.4212 | val 1.4071 | lr 2.75e-04
+best checkpoint saved
+step  18999 | train 1.4157 | val 1.4053 | lr 2.74e-04
+best checkpoint saved
+step  19499 | train 1.4129 | val 1.4015 | lr 2.72e-04
+best checkpoint saved
+step  19999 | train 1.4042 | val 1.3978 | lr 2.71e-04
+best checkpoint saved
+step  20499 | train 1.4059 | val 1.3954 | lr 2.69e-04
+best checkpoint saved
+=== resumed 2026-11-28 18:12:40 after reboot ===
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 20500
+Parameters: 184,550,400
+Context: 768 | effective tokens/step: 24576
+step  20999 | train 1.4005 | val 1.3897 | lr 2.68e-04
+best checkpoint saved
+step  21499 | train 1.4014 | val 1.3860 | lr 2.67e-04
+best checkpoint saved
+step  21999 | train 1.3930 | val 1.3863 | lr 2.65e-04
+step  22499 | train 1.3917 | val 1.3838 | lr 2.64e-04
+best checkpoint saved
+step  22999 | train 1.3902 | val 1.3797 | lr 2.62e-04
+best checkpoint saved
+=== resumed 2026-11-28 20:14:20 after reboot ===
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 23000
+Parameters: 184,550,400
+Context: 768 | effective tokens/step: 24576
+step  23499 | train 1.3842 | val 1.3781 | lr 2.60e-04
+best checkpoint saved
+step  23999 | train 1.3822 | val 1.3704 | lr 2.59e-04
+best checkpoint saved
+step  24499 | train 1.3781 | val 1.3714 | lr 2.57e-04
+step  24999 | train 1.3780 | val 1.3680 | lr 2.55e-04
+best checkpoint saved
+step  25499 | train 1.3754 | val 1.3670 | lr 2.54e-04
+best checkpoint saved
+step  25999 | train 1.3686 | val 1.3610 | lr 2.52e-04
+best checkpoint saved
+step  26499 | train 1.3639 | val 1.3625 | lr 2.50e-04
+step  26999 | train 1.3652 | val 1.3572 | lr 2.48e-04
+best checkpoint saved
+step  27499 | train 1.3624 | val 1.3550 | lr 2.47e-04
+best checkpoint saved
+step  27999 | train 1.3584 | val 1.3547 | lr 2.45e-04
+best checkpoint saved
+step  28499 | train 1.3575 | val 1.3517 | lr 2.43e-04
+best checkpoint saved
+step  28999 | train 1.3536 | val 1.3488 | lr 2.41e-04
+best checkpoint saved
+step  29499 | train 1.3526 | val 1.3443 | lr 2.39e-04
+best checkpoint saved
+step  29999 | train 1.3495 | val 1.3444 | lr 2.37e-04
+step  30499 | train 1.3502 | val 1.3397 | lr 2.35e-04
+best checkpoint saved
+step  30999 | train 1.3429 | val 1.3385 | lr 2.33e-04
+best checkpoint saved
+step  31499 | train 1.3433 | val 1.3370 | lr 2.31e-04
+best checkpoint saved
+step  31999 | train 1.3415 | val 1.3332 | lr 2.29e-04
+best checkpoint saved
+step  32499 | train 1.3380 | val 1.3307 | lr 2.27e-04
+best checkpoint saved
+step  32999 | train 1.3355 | val 1.3305 | lr 2.25e-04
+best checkpoint saved
+step  33499 | train 1.3331 | val 1.3257 | lr 2.23e-04
+best checkpoint saved
+step  33999 | train 1.3272 | val 1.3283 | lr 2.21e-04
+step  34499 | train 1.3268 | val 1.3247 | lr 2.19e-04
+best checkpoint saved
+step  34999 | train 1.3269 | val 1.3249 | lr 2.17e-04
+step  35499 | train 1.3266 | val 1.3204 | lr 2.15e-04
+best checkpoint saved
+step  35999 | train 1.3202 | val 1.3188 | lr 2.13e-04
+best checkpoint saved
+step  36499 | train 1.3212 | val 1.3185 | lr 2.11e-04
+best checkpoint saved
+step  36999 | train 1.3215 | val 1.3150 | lr 2.09e-04
+best checkpoint saved
+step  37499 | train 1.3139 | val 1.3117 | lr 2.07e-04
+best checkpoint saved
+step  37999 | train 1.3158 | val 1.3110 | lr 2.04e-04
+best checkpoint saved
+step  38499 | train 1.3143 | val 1.3086 | lr 2.02e-04
+best checkpoint saved
+step  38999 | train 1.3100 | val 1.3075 | lr 2.00e-04
+best checkpoint saved
+step  39499 | train 1.3078 | val 1.3041 | lr 1.98e-04
+best checkpoint saved
+step  39999 | train 1.3061 | val 1.3013 | lr 1.96e-04
+best checkpoint saved
+step  40499 | train 1.3037 | val 1.2996 | lr 1.93e-04
+best checkpoint saved
+step  40999 | train 1.3033 | val 1.2994 | lr 1.91e-04
+best checkpoint saved
+step  41499 | train 1.3021 | val 1.2975 | lr 1.89e-04
+best checkpoint saved
+step  41999 | train 1.2985 | val 1.2966 | lr 1.87e-04
+best checkpoint saved
+step  42499 | train 1.2967 | val 1.2943 | lr 1.84e-04
+best checkpoint saved
+step  42999 | train 1.2927 | val 1.2938 | lr 1.82e-04
+best checkpoint saved
+step  43499 | train 1.2952 | val 1.2910 | lr 1.80e-04
+best checkpoint saved
+step  43999 | train 1.2866 | val 1.2884 | lr 1.78e-04
+best checkpoint saved
+step  44499 | train 1.2903 | val 1.2886 | lr 1.75e-04
+step  44999 | train 1.2875 | val 1.2836 | lr 1.73e-04
+best checkpoint saved
+step  45499 | train 1.2881 | val 1.2829 | lr 1.71e-04
+best checkpoint saved
+step  45999 | train 1.2835 | val 1.2830 | lr 1.69e-04
+step  46499 | train 1.2828 | val 1.2807 | lr 1.66e-04
+best checkpoint saved
+step  46999 | train 1.2815 | val 1.2792 | lr 1.64e-04
+best checkpoint saved
+step  47499 | train 1.2789 | val 1.2795 | lr 1.62e-04
+step  47999 | train 1.2753 | val 1.2748 | lr 1.59e-04
+best checkpoint saved
+step  48499 | train 1.2746 | val 1.2757 | lr 1.57e-04
+step  48999 | train 1.2739 | val 1.2724 | lr 1.55e-04
+best checkpoint saved
+step  49499 | train 1.2707 | val 1.2696 | lr 1.53e-04
+best checkpoint saved
+step  49999 | train 1.2703 | val 1.2650 | lr 1.50e-04
+best checkpoint saved
+step  50499 | train 1.2699 | val 1.2655 | lr 1.48e-04
+step  50999 | train 1.2654 | val 1.2643 | lr 1.46e-04
+best checkpoint saved
+step  51499 | train 1.2615 | val 1.2645 | lr 1.44e-04
+step  51999 | train 1.2620 | val 1.2628 | lr 1.41e-04
+best checkpoint saved
+step  52499 | train 1.2604 | val 1.2589 | lr 1.39e-04
+best checkpoint saved
+step  52999 | train 1.2598 | val 1.2570 | lr 1.37e-04
+best checkpoint saved
+step  53499 | train 1.2546 | val 1.2563 | lr 1.35e-04
+best checkpoint saved
+step  53999 | train 1.2562 | val 1.2551 | lr 1.32e-04
+best checkpoint saved
+step  54499 | train 1.2537 | val 1.2529 | lr 1.30e-04
+best checkpoint saved
+step  54999 | train 1.2508 | val 1.2516 | lr 1.28e-04
+best checkpoint saved
+step  55499 | train 1.2477 | val 1.2500 | lr 1.26e-04
+best checkpoint saved
+step  55999 | train 1.2470 | val 1.2470 | lr 1.24e-04
+best checkpoint saved
+step  56499 | train 1.2479 | val 1.2453 | lr 1.22e-04
+best checkpoint saved
+step  56999 | train 1.2458 | val 1.2467 | lr 1.19e-04
+step  57499 | train 1.2461 | val 1.2450 | lr 1.17e-04
+best checkpoint saved
+step  57999 | train 1.2422 | val 1.2437 | lr 1.15e-04
+best checkpoint saved
+step  58499 | train 1.2427 | val 1.2401 | lr 1.13e-04
+best checkpoint saved
+=== paused (SIGSTOP pid 5240) 2026-11-29 17:51:09 ===
+=== continued (SIGCONT) 2026-11-29 17:55:59 ===
+step  58999 | train 1.2369 | val 1.2378 | lr 1.11e-04
+best checkpoint saved
+step  59499 | train 1.2379 | val 1.2375 | lr 1.09e-04
+best checkpoint saved
+step  59999 | train 1.2356 | val 1.2360 | lr 1.07e-04
+best checkpoint saved
+step  60499 | train 1.2346 | val 1.2338 | lr 1.05e-04
+best checkpoint saved
+step  60999 | train 1.2330 | val 1.2326 | lr 1.03e-04
+best checkpoint saved
+step  61499 | train 1.2337 | val 1.2301 | lr 1.01e-04
+best checkpoint saved
+step  61999 | train 1.2294 | val 1.2291 | lr 9.88e-05
+best checkpoint saved
+step  62499 | train 1.2267 | val 1.2278 | lr 9.68e-05
+best checkpoint saved
+=== stopped after best checkpoint: step  62499 | train 1.2267 | val 1.2278 | lr 9.68e-05 2026-11-29 20:23:20 ===
+=== resumed 2026-11-29 20:33:23 ===
+Device: cuda
+GPU: NVIDIA GeForce RTX 3060
+VRAM: 11.62 GiB
+Resuming: 62500
+Parameters: 184,550,400
+Context: 768 | effective tokens/step: 24576
+step  62999 | train 1.2263 | val 1.2280 | lr 9.48e-05
+step  63499 | train 1.2232 | val 1.2287 | lr 9.29e-05
+step  63999 | train 1.2249 | val 1.2263 | lr 9.10e-05
+best checkpoint saved
+step  64499 | train 1.2198 | val 1.2236 | lr 8.91e-05
+best checkpoint saved
+step  64999 | train 1.2189 | val 1.2219 | lr 8.72e-05
+best checkpoint saved
+step  65499 | train 1.2215 | val 1.2197 | lr 8.54e-05
+best checkpoint saved
+step  65999 | train 1.2168 | val 1.2204 | lr 8.36e-05
+step  66499 | train 1.2158 | val 1.2187 | lr 8.17e-05
+best checkpoint saved
+step  66999 | train 1.2123 | val 1.2164 | lr 8.00e-05
+best checkpoint saved
+step  67499 | train 1.2129 | val 1.2165 | lr 7.82e-05
+step  67999 | train 1.2122 | val 1.2153 | lr 7.65e-05
+best checkpoint saved
+step  68499 | train 1.2122 | val 1.2123 | lr 7.48e-05
+best checkpoint saved
+step  68999 | train 1.2082 | val 1.2111 | lr 7.31e-05
+best checkpoint saved
+step  69499 | train 1.2033 | val 1.2094 | lr 7.15e-05
+best checkpoint saved
+step  69999 | train 1.2051 | val 1.2087 | lr 6.98e-05
+best checkpoint saved
+step  70499 | train 1.2058 | val 1.2066 | lr 6.82e-05
+best checkpoint saved
+step  70999 | train 1.2045 | val 1.2058 | lr 6.67e-05
+best checkpoint saved
+step  71499 | train 1.1996 | val 1.2055 | lr 6.51e-05
+best checkpoint saved
+step  71999 | train 1.1951 | val 1.2041 | lr 6.36e-05
+best checkpoint saved
+step  72499 | train 1.1997 | val 1.2028 | lr 6.21e-05
+best checkpoint saved
+step  72999 | train 1.1958 | val 1.2019 | lr 6.07e-05
+best checkpoint saved
+step  73499 | train 1.1964 | val 1.2005 | lr 5.92e-05
+best checkpoint saved
+step  73999 | train 1.1965 | val 1.2005 | lr 5.78e-05
+best checkpoint saved
+step  74499 | train 1.1966 | val 1.1993 | lr 5.65e-05
+best checkpoint saved
+step  74999 | train 1.1882 | val 1.1992 | lr 5.51e-05
+best checkpoint saved
+step  75499 | train 1.1955 | val 1.1976 | lr 5.38e-05
+best checkpoint saved
+step  75999 | train 1.1885 | val 1.1962 | lr 5.25e-05
+best checkpoint saved
+step  76499 | train 1.1920 | val 1.1964 | lr 5.13e-05
+step  76999 | train 1.1892 | val 1.1952 | lr 5.01e-05
+best checkpoint saved
+step  77499 | train 1.1880 | val 1.1932 | lr 4.89e-05
+best checkpoint saved
+step  77999 | train 1.1857 | val 1.1920 | lr 4.78e-05
+best checkpoint saved
+step  78499 | train 1.1816 | val 1.1895 | lr 4.67e-05
+best checkpoint saved
+step  78999 | train 1.1844 | val 1.1887 | lr 4.56e-05
+best checkpoint saved
+step  79499 | train 1.1834 | val 1.1889 | lr 4.45e-05
+step  79999 | train 1.1797 | val 1.1873 | lr 4.35e-05
+best checkpoint saved
+step  80499 | train 1.1821 | val 1.1863 | lr 4.26e-05
+best checkpoint saved
+step  80999 | train 1.1825 | val 1.1856 | lr 4.16e-05
+best checkpoint saved
+step  81499 | train 1.1765 | val 1.1846 | lr 4.07e-05
+best checkpoint saved
+step  81999 | train 1.1821 | val 1.1846 | lr 3.98e-05
+best checkpoint saved
+step  82499 | train 1.1779 | val 1.1838 | lr 3.90e-05
+best checkpoint saved
+step  82999 | train 1.1748 | val 1.1834 | lr 3.82e-05
+best checkpoint saved
+step  83499 | train 1.1753 | val 1.1825 | lr 3.74e-05
+best checkpoint saved
+step  83999 | train 1.1746 | val 1.1817 | lr 3.67e-05
+best checkpoint saved
+step  84499 | train 1.1758 | val 1.1807 | lr 3.60e-05
+best checkpoint saved
+step  84999 | train 1.1750 | val 1.1798 | lr 3.54e-05
+best checkpoint saved
+step  85499 | train 1.1731 | val 1.1806 | lr 3.48e-05
+step  85999 | train 1.1724 | val 1.1791 | lr 3.42e-05
+best checkpoint saved
+step  86499 | train 1.1742 | val 1.1788 | lr 3.36e-05
+best checkpoint saved
+step  86999 | train 1.1697 | val 1.1777 | lr 3.31e-05
+best checkpoint saved
+step  87499 | train 1.1677 | val 1.1785 | lr 3.27e-05
+step  87999 | train 1.1714 | val 1.1770 | lr 3.22e-05
+best checkpoint saved
+step  88499 | train 1.1698 | val 1.1765 | lr 3.18e-05
+best checkpoint saved
+step  88999 | train 1.1667 | val 1.1762 | lr 3.15e-05
+best checkpoint saved
+step  89499 | train 1.1657 | val 1.1760 | lr 3.12e-05
+best checkpoint saved
+step  89999 | train 1.1642 | val 1.1753 | lr 3.09e-05
+best checkpoint saved
+step  90499 | train 1.1698 | val 1.1750 | lr 3.06e-05
+best checkpoint saved
+step  90999 | train 1.1648 | val 1.1744 | lr 3.04e-05
+best checkpoint saved
+step  91499 | train 1.1698 | val 1.1740 | lr 3.03e-05
+best checkpoint saved
+step  91999 | train 1.1667 | val 1.1742 | lr 3.02e-05
+step  92499 | train 1.1667 | val 1.1729 | lr 3.01e-05
+best checkpoint saved
+step  92999 | train 1.1654 | val 1.1730 | lr 3.00e-05
+step  93399 | train 1.1658 | val 1.1737 | lr 3.00e-05
+Training complete: checkpoints/stories-v3/gpt.pt
+{
+  "evaluated_at_utc": "2026-11-30T09:13:55.607110+00:00",
+  "checkpoint": "/media/naim/Projects/LLM/small-GPT-Model/checkpoints/stories-v3/gpt-best.pt",
+  "checkpoint_step": 92499,
+  "device": "cuda",
+  "seed": 2026,
+  "batches": 100,
+  "batch_size": 2,
+  "context_length": 768,
+  "validation_loss_nats_per_token": 1.1248457211256027,
+  "validation_perplexity": 3.0797416731854117,
+  "validation_binary_sha256": "ab6797e02ba73e744bf88e9fa63a8b7e4e803b8bd9d36c536c34d62715e2c955",
+  "tokenizer_sha256": "31bc36a16db79c7fc67b3bb89509effa80a15e44597a1031e578b09bdbfe3eb7",
+  "dataset_metadata": {
+    "vocab_size": 8192,
+    "sources": 4882165,
+    "new_sources": 0,
+    "train_documents": 4833164,
+    "val_documents": 49001,
+    "train_tokens": 1147643766,
+    "val_tokens": 11590840,
+    "tokenizer_sha256": "31bc36a16db79c7fc67b3bb89509effa80a15e44597a1031e578b09bdbfe3eb7",
+    "train_sha256": "f15dec1d139bc4f15e98e5760cee748ea32eb58c6debe05e839f4867e2242b47",
+    "val_sha256": "ab6797e02ba73e744bf88e9fa63a8b7e4e803b8bd9d36c536c34d62715e2c955",
+    "split_sha256": "51221ef1b3c1e4f5ec89f56ba079136c13f91324d3b03fe29a64ce4e6c3b70ce",
+    "split_strategy": "separate files",
+    "source_separator": "EOS",
+    "schema_version": 3
+  },
+  "split": {
+    "strategy": "separate files",
+    "train_file": "train.txt",
+    "train_file_sha256": "83f0f78b4496e58be56d6fa7099324062d641a0f8a8c035440ded1dcbcb4299a",
+    "validation_file": "val.txt",
+    "validation_file_sha256": "e40a0db284c5cc924af326c43df508d0220dfdb594c421272e2edc718b1f9ce8"
+  }
+}
+All retraining done.
