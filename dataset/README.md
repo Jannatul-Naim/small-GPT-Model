@@ -37,9 +37,9 @@ The engine performs:
 9. `uint16` token binary generation, with an EOS token after each source
 10. provenance/statistics files
 
-## Power cuts
+## Interrupted builds
 
-If the power goes during a build, rerun the same command. Nothing is replaced
+If a build is interrupted, rerun the same command. Nothing is replaced
 until encoding has finished, each file is swapped in whole, and the manifest
 goes last, so the rerun finds the same new sources and builds the same files.
 The trainer and `evaluation.py` stop if they find an unfinished set of files.

@@ -1,5 +1,0 @@
-Define the key concepts of this topic.
-Explain an important mechanism step by step.
-Give a practical real-world example.
-Compare two important approaches.
-List common mistakes and misconceptions.

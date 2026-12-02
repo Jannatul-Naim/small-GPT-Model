@@ -119,7 +119,7 @@ To fetch the permitted URLs from `data/links.txt`, omit `--no-web`:
 python -m dataset.engine --input data/ingest
 ```
 
-If the power goes during a build, rerun the same command. It keeps finished work
+If a build is interrupted, rerun the same command. It keeps finished work
 and leaves no partial files; see `dataset/README.md`.
 
 Inspect these outputs before training:
@@ -292,7 +292,7 @@ millions of tokens, or `--model-size large` for a 185M-parameter model, if you
 have about a billion tokens and 10 GB of free GPU memory.
 
 Documents in the text files are separated by `<|endoftext|>`, or by whatever you
-pass as `--separator`. If the power goes, rerun the build command, or continue
+pass as `--separator`. If a run is interrupted, rerun the build command, or continue
 training with the same folders:
 
 ```bash
